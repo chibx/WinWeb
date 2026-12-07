@@ -9,8 +9,7 @@
     stroke="currentColor"
     stroke-width="1.2"
     stroke-linecap="round"
-    stroke-linejoin="round"
-  >
+    stroke-linejoin="round">
     <path d="M5.5 3v5M3.5 6.5l2 2 2-2" />
     <path d="M5.5 17v-5M3.5 13.5l2-2 2 2" />
     <path d="M3 10h5" />

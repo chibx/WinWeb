@@ -1,12 +1,13 @@
 <script lang="ts" setup>
-import { createHandler, screenDimensions } from "@/utils/utils";
-import { APP_EL, APP_ID, WINDOW_PROPS, CLOSE_HANDLER, CLOSE_REQUEST } from "@/utils/keys";
 import { animate } from "motion";
+import { useTemplateRef, watch } from "vue";
+import { provide } from "vue";
+
 import { getAppByName, getAppWindows } from "@/applications";
 import type { OpenWindow, SpecialComponent } from "@/applications/types";
 import { getTaskIconX, TASKBAR_HEIGHT } from "@/applications/utils";
-import { useTemplateRef, watch } from "vue";
-import { provide } from "vue";
+import { APP_EL, APP_ID, WINDOW_PROPS, CLOSE_HANDLER, CLOSE_REQUEST } from "@/utils/keys";
+import { createHandler, screenDimensions } from "@/utils/utils";
 
 // TODO: TASKBAR
 const props = defineProps<OpenWindow>();
@@ -140,8 +141,7 @@ function pushCoords(width: number, height: number) {
       top: `${coords.y}px`,
       left: `${coords.x}px`,
       zIndex: 1,
-    }"
-  >
+    }">
     <component :is="instance" class="w-full" />
   </div>
 </template>

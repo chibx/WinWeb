@@ -1,6 +1,8 @@
-import type { TaskBarIcon } from "@/types/taskbar";
 import { defineStore } from "pinia";
 import { reactive, computed } from "vue";
+
+import type { TaskBarIcon } from "@/types/taskbar";
+
 import { useSettings } from "./settings";
 
 export const useTaskbar = defineStore("taskbar", () => {

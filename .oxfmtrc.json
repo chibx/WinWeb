@@ -2,7 +2,7 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "printWidth": 120,
   "tabWidth": 2,
-  "ignorePatterns": [
-    "dist/**",
-  ]
+  "sortTailwindcss": true,
+  "bracketSameLine": true,
+  "sortImports": true,
 }

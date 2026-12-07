@@ -1,10 +1,12 @@
 <script lang="ts" setup>
-import type { ApplicationExpose, ApplicationProps } from "@/applications/types";
 import { uid } from "uid";
 import { computed, provide, ref, shallowReactive } from "vue";
-import FileExplorerMenuBar from "./components/MenuBar.vue";
+
+import type { ApplicationExpose, ApplicationProps } from "@/applications/types";
+
 // import FileExplorerTopMenu from "./components/TopMenu.vue";
 import FileExplorerTab from "./components/FileExplorerTab.vue";
+import FileExplorerMenuBar from "./components/MenuBar.vue";
 import type { FileExplorerTabProp } from "./types";
 import { getDataFromProps, PATH, TAB_KEY, TABS } from "./utils";
 
@@ -48,7 +50,7 @@ provide(TAB_KEY, tabKey);
 </script>
 
 <template>
-  <div class="file-exp w-full h-full flex flex-col">
+  <div class="file-exp flex h-full w-full flex-col">
     <FileExplorerMenuBar />
     <KeepAlive>
       <template v-for="tab in tabs">

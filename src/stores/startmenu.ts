@@ -1,7 +1,8 @@
-import type { StartMenuStyles } from "@/types/desktop";
 import { toReactive, useLocalStorage } from "@vueuse/core";
 import { defineStore } from "pinia";
 import { ref } from "vue";
+
+import type { StartMenuStyles } from "@/types/desktop";
 
 const START_MENU_CONFIG_KEY = "startMenu";
 

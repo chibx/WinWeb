@@ -1,5 +1,6 @@
-import { ref } from "vue";
 import { defineStore, acceptHMRUpdate } from "pinia";
+import { ref } from "vue";
+
 import type { User } from "@/types/idb";
 import { idb } from "@/utils/idb";
 

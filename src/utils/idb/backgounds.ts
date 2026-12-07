@@ -1,6 +1,8 @@
 import { uid } from "uid";
-import { idb } from ".";
+
 import type { Background } from "@/types/idb";
+
+import { idb } from ".";
 import { SYSTEM_USER } from "../constants";
 
 export const defaultBgs = Array.from({ length: 6 }).map((_, i) => `/backgrounds/bg_${i + 1}.webp`);

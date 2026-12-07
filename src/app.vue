@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { isLoginSuccess, totalUsers, showLoginForm, delay, hideLogin } from "@/utils/utils";
+import { useLocalStorage } from "@vueuse/core";
+import { ref } from "vue";
 
-import LoginWindowsLoading from "@/components/Login/WindowsLoading.vue";
 import GettingWindowsReady from "@/components/GettingWindowsReady.vue";
 import { LazyWindowsHomeScreen } from "@/components/lazy";
+import LoginWindowsLoading from "@/components/Login/WindowsLoading.vue";
 import { useUser } from "@/stores/user";
-import { ref } from "vue";
 import type { User } from "@/types/idb";
 import { isDBAvalaible, refreshDB } from "@/utils/idb";
 import { preloadBackgrounds } from "@/utils/idb/backgounds";
 import { getUsers } from "@/utils/idb/users";
-import { useLocalStorage } from "@vueuse/core";
+import { isLoginSuccess, totalUsers, showLoginForm, delay, hideLogin } from "@/utils/utils";
 const gettingWindowsReady = ref(true);
 
 const userStore = useUser();
@@ -53,7 +53,7 @@ initWindows();
     <GettingWindowsReady v-if="gettingWindowsReady" />
   </Transition>
 
-  <div v-if="!hideLogin" class="h-full overflow-hidden relative text-white" @click="$showLoginForm">
+  <div v-if="!hideLogin" class="relative h-full overflow-hidden text-white" @click="$showLoginForm">
     <!-- Add blur effect until user decides is ready login  -->
     <LoginWindowsLoading :disable-blur="!showLoginForm" />
   </div>

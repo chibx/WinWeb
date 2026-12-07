@@ -1,8 +1,9 @@
+import { useEventListener } from "@vueuse/core";
+import { unref, nextTick, type Ref } from "vue";
+
 import { TASKBAR_ICON_SIZE } from "@/utils/constants";
 import { stubTaskbarIcons } from "@/utils/desktop";
-import { useEventListener } from "@vueuse/core";
 import { delay } from "@/utils/utils";
-import { unref, nextTick, type Ref } from "vue";
 
 // I have forgotten what this does, my bad for not documenting it properly before
 // It works so dont touch it for now

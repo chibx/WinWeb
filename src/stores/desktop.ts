@@ -1,5 +1,6 @@
 import { acceptHMRUpdate, defineStore } from "pinia";
 import { computed, ref } from "vue";
+
 import { useSettings } from "./settings";
 
 export const useDesktop = defineStore("desktop", () => {

@@ -1,19 +1,21 @@
 <script lang="ts" setup>
 import { Icon } from "@iconify/vue";
-import FileExplorerTabBar from "./TabBarMenu.vue";
-import { useAppAction, useApp } from "@/applications/index";
 import { inject } from "vue";
-import { CLOSE_REQUEST } from "@/utils/keys";
+
+import { useAppAction, useApp } from "@/applications/index";
 import { ICONS } from "@/utils/icons";
+import { CLOSE_REQUEST } from "@/utils/keys";
+
+import FileExplorerTabBar from "./TabBarMenu.vue";
 const appWindow = useApp()!;
 const appAction = useAppAction();
 const requestClose = inject(CLOSE_REQUEST);
 </script>
 
 <template>
-  <div class="w-full flex justify-between bg-[#eaeaea] dark:bg-transparent">
+  <div class="flex w-full justify-between bg-[#eaeaea] dark:bg-transparent">
     <FileExplorerTabBar />
-    <div class="menubar-controls h-fit flex items-center">
+    <div class="menubar-controls flex h-fit items-center">
       <span @click="appWindow.isMinimized.value = true">
         <Icon :icon="ICONS['minimize']" width="20" height="20" />
       </span>

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import type { DesktopIcon, DesktopIconWithFocus } from "@/types/desktop";
 import { ref, useTemplateRef, watchEffect, onMounted, onBeforeUnmount } from "vue";
+
+import type { DesktopIcon, DesktopIconWithFocus } from "@/types/desktop";
 import { desktopIcons, focusedIcons } from "@/utils/utils";
 const props = defineProps<DesktopIcon>();
 const hasFocus = ref(false);
@@ -29,16 +30,15 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="app-icon"
-    class="desktop-icon relative w-[75px] h-fit px-2.5 py-1.5"
+    class="desktop-icon relative h-fit w-[75px] px-2.5 py-1.5"
     :class="{ clicked: hasFocus }"
     :title="name"
     :aria-label="name"
     @click="hasFocus = true"
-    @contextmenu.prevent="rClick"
-  >
-    <div class="flex flex-col gap-2.5 justify-center items-center">
+    @contextmenu.prevent="rClick">
+    <div class="flex flex-col items-center justify-center gap-2.5">
       <img :src="props.icon" :alt="name" class="w-[30px]" draggable="false" />
-      <div class="icon-name text-xs text-center">
+      <div class="icon-name text-center text-xs">
         {{ props.name }}
       </div>
     </div>

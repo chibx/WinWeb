@@ -1,8 +1,9 @@
+import { asyncComputed, useBattery, useDark, useKeyModifier, useWindowSize } from "@vueuse/core";
+import { reactive, ref } from "vue";
+
 import type { PromiseOrNot } from "@/applications/types";
 import type { DesktopIconWithFocus } from "@/types/desktop";
 import type { User } from "@/types/idb";
-import { asyncComputed, useBattery, useDark, useKeyModifier, useWindowSize } from "@vueuse/core";
-import { reactive, ref } from "vue";
 
 export const showLoginForm = ref(false);
 export const isHomeScreenLoading = ref(false);

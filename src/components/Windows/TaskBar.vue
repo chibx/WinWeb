@@ -1,17 +1,18 @@
 <script lang="ts" setup>
-import { animate } from "motion";
-import WindowsTaskBarIcon from "@/components/Windows/TaskBarIcon.vue";
-import { useNow, useDateFormat, useEventListener } from "@vueuse/core";
-import { rClick, stubTaskbarIcons } from "@/utils/desktop";
-import { useTemplateRef, computed, unref, nextTick, watch, onMounted } from "vue";
-import { battery, delay } from "@/utils/utils";
-import { ICONS } from "@/utils/icons";
 import { Icon } from "@iconify/vue";
-import { useTaskbar } from "@/stores/taskbar";
-import { useStartMenu } from "@/stores/startmenu";
+import { useNow, useDateFormat, useEventListener } from "@vueuse/core";
+import { animate } from "motion";
 import { storeToRefs } from "pinia";
+import { useTemplateRef, computed, unref, nextTick, watch, onMounted } from "vue";
+
+import WindowsTaskBarIcon from "@/components/Windows/TaskBarIcon.vue";
 import { useTaskbarIconDrag } from "@/composables/taskbar";
 import { useSettings } from "@/stores/settings";
+import { useStartMenu } from "@/stores/startmenu";
+import { useTaskbar } from "@/stores/taskbar";
+import { rClick, stubTaskbarIcons } from "@/utils/desktop";
+import { ICONS } from "@/utils/icons";
+import { battery, delay } from "@/utils/utils";
 
 const taskbar = useTaskbar();
 const startMenu = useStartMenu();
@@ -69,20 +70,18 @@ onMounted(() => {
 <template>
   <div
     id="taskbar"
-    class="fixed flex gap-2.5 z-[999] w-full py-[4px] bottom-0 left-0 place-content-center select-none"
+    class="fixed bottom-0 left-0 z-[999] flex w-full place-content-center gap-2.5 py-[4px] select-none"
     :style="taskbar.taskbarVars"
-    @contextmenu.prevent=""
-  >
+    @contextmenu.prevent="">
     <div class="w-full">
-      <div id="task-wrapper" class="w-fit h-full relative pl-2.5 flex items-center gap-0.5">
+      <div id="task-wrapper" class="relative flex h-full w-fit items-center gap-0.5 pl-2.5">
         <WindowsTaskBarIcon
           ref="startMenuIconRef"
           class="windows-start-icon"
           name="Start"
           icon="/icons/windows_11.svg"
           :r-click="rClick"
-          @click="startMenu.isOpen = !startMenu.isOpen"
-        />
+          @click="startMenu.isOpen = !startMenu.isOpen" />
 
         <WindowsTaskBarIcon name="Microsoft Copilot" icon="/icons/microsoft-copilot.svg" :r-click="rClick" />
         <WindowsTaskBarIcon name="Toggle Align" icon="/icons/home.svg" :r-click="rClick" @click="toggleTaskbarPos" />
@@ -93,8 +92,7 @@ onMounted(() => {
             :key="name"
             :name="name"
             :icon="icon"
-            :r-click="rC"
-          />
+            :r-click="rC" />
         </div>
       </div>
     </div>
@@ -104,7 +102,7 @@ onMounted(() => {
         <Icon :icon="ICONS['chevron-up']" />
       </div>
 
-      <div class="adjustible-icons h-full flex">
+      <div class="adjustible-icons flex h-full">
         <div>
           <Icon :icon="ICONS['online']" />
         </div>
@@ -112,8 +110,7 @@ onMounted(() => {
         <!-- :title="charging ? `${chargingTime} ${level * 100}%` : `${dischargingTime} ${level * 100}%`" -->
         <div :title="`${level * 100}% left`">
           <Icon
-            :icon="charging ? ICONS['battery-charging'] : level > 0.75 ? ICONS['battery'] : ICONS['battery-half']"
-          />
+            :icon="charging ? ICONS['battery-charging'] : level > 0.75 ? ICONS['battery'] : ICONS['battery-half']" />
         </div>
 
         <div>
@@ -121,8 +118,8 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="date-group h-full flex items-center">
-        <div class="flex flex-col text-right text-sm px-[5px]">
+      <div class="date-group flex h-full items-center">
+        <div class="flex flex-col px-[5px] text-right text-sm">
           <div>{{ taskbarTime }}</div>
           <div>{{ taskbarDate }}</div>
         </div>

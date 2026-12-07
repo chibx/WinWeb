@@ -8,8 +8,7 @@
     stroke="currentColor"
     stroke-width="1.5"
     stroke-linecap="round"
-    stroke-linejoin="round"
-  >
+    stroke-linejoin="round">
     <path d="M4 5h16" />
     <path d="M4 8.5h16" />
     <path d="M4 12h16" />

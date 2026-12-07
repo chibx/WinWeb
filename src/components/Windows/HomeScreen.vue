@@ -1,22 +1,22 @@
 <script lang="ts" setup>
+import { useEventListener, useLocalStorage, useObjectUrl } from "@vueuse/core";
+import { onMounted, ref, unref, useTemplateRef } from "vue";
+
+import { getAppWindows, loadAppsConfig } from "@/applications/index";
 import ApplicationWindowWrapper from "@/components/application/WindowWrapper.vue";
 import WindowsDesktopIcon from "@/components/Windows/DesktopIcon.vue";
 import WindowsDragPane from "@/components/Windows/DragPane.vue";
 import WindowsStartMenu from "@/components/Windows/StartMenu.vue";
 import WindowsTaskBar from "@/components/Windows/TaskBar.vue";
-
-import { getAppWindows, loadAppsConfig } from "@/applications/index";
 import { useDesktop } from "@/stores/desktop";
 import { useStartMenu } from "@/stores/startmenu";
+import { useUser } from "@/stores/user";
 import type { DragPaneCoords } from "@/types/desktop";
 import { stubDesktopIcons } from "@/utils/desktop";
 import { idb } from "@/utils/idb";
 import { getSystemBackgrounds } from "@/utils/idb/backgounds";
-import { desktopIcons, keyboardKeys } from "@/utils/utils";
 import { onBeforeEnter, onEnter, onLeave } from "@/utils/startmenu";
-import { useEventListener, useLocalStorage, useObjectUrl } from "@vueuse/core";
-import { onMounted, ref, unref, useTemplateRef } from "vue";
-import { useUser } from "@/stores/user";
+import { desktopIcons, keyboardKeys } from "@/utils/utils";
 
 const desktop = useDesktop();
 const startMenu = useStartMenu();
@@ -140,9 +140,8 @@ onMounted(() => {
     <div
       id="home-screen"
       ref="home-screen"
-      class="select-none h-full w-full fixed top-0 left-0 overflow-hidden bg-blue-950"
-      :style="{ backgroundImage: background && `url(${background})` }"
-    >
+      class="fixed top-0 left-0 h-full w-full overflow-hidden bg-blue-950 select-none"
+      :style="{ backgroundImage: background && `url(${background})` }">
       <WindowsDragPane :can-drag="validator" :on-move="onDrag">
         <div id="desk-house" class="h-full py-2.5">
           <WindowsDesktopIcon
@@ -150,8 +149,7 @@ onMounted(() => {
             :key="name"
             :name
             :icon
-            :r-click
-          ></WindowsDesktopIcon>
+            :r-click></WindowsDesktopIcon>
         </div>
       </WindowsDragPane>
     </div>
@@ -167,8 +165,7 @@ onMounted(() => {
         :is-active="isActive"
         :is-minimized="isMinimized"
         :is-maximized="isMaximized"
-        :props="props"
-      />
+        :props="props" />
     </TransitionGroup>
 
     <Transition name="stm" :css="false" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave">

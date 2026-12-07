@@ -1,6 +1,8 @@
 import { openDB } from "idb";
-import type { User, WinWebSchema } from "@/types/idb";
+
 import { useUser } from "@/stores/user";
+import type { User, WinWebSchema } from "@/types/idb";
+
 import {
   initAppTable,
   initBackgroundTable,

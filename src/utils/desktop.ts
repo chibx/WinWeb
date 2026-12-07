@@ -1,6 +1,7 @@
+import { type Ref, shallowRef } from "vue";
+
 import type { DesktopIcon, DesktopIconWithFocus } from "@/types/desktop";
 import type { TaskBarIcon } from "@/types/taskbar";
-import { type Ref, shallowRef } from "vue";
 
 export const rClick = async () => [];
 

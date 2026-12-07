@@ -1,8 +1,10 @@
+import { inject, reactive } from "vue";
+
 import type { Application, ApplicationConfig, ApplicationProps, OpenWindow } from "@/applications/types";
 import { createWindowObject, openWindows } from "@/applications/utils";
 import { idb } from "@/utils/idb";
 import { APP_ID } from "@/utils/keys";
-import { inject, reactive } from "vue";
+
 import registry from "./registry/index";
 
 const installedApps: Set<string> = reactive(new Set());

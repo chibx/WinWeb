@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { ICONS } from "@/utils/icons";
 import { Icon } from "@iconify/vue";
+import { CheckIcon, ChevronRight } from "@lucide/vue";
+import { OnClickOutside } from "@vueuse/components";
+import { ref } from "vue";
+
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -13,22 +16,21 @@ import {
   DropdownMenuSubContent,
   DropdownMenuPortal,
 } from "@/components/ui/dropdown-menu";
+import { ICONS } from "@/utils/icons";
 import { callWithDelay, noop } from "@/utils/utils";
-import { ref } from "vue";
-import { OnClickOutside } from "@vueuse/components";
-import { CheckIcon, ChevronRight } from "@lucide/vue";
-import ExtraLargeViewIcon from "../icons/ExtraLargeViewIcon.vue";
-import LargeViewIcon from "../icons/LargeViewIcon.vue";
-import MediumViewIcon from "../icons/MediumViewIcon.vue";
-import SmallViewIcon from "../icons/SmallViewIcon.vue";
-import ListViewIcon from "../icons/ListViewIcon.vue";
-import DetailsViewIcon from "../icons/DetailsViewIcon.vue";
+
+import CompactViewIcon from "../icons/CompactViewIcon.vue";
 import DetailsPaneIcon from "../icons/DetailsPaneIcon.vue";
-import PreviewPaneIcon from "../icons/PreviewPaneIcon.vue";
-import NavigationPaneIcon from "../icons/NavigationPaneIcon.vue";
+import DetailsViewIcon from "../icons/DetailsViewIcon.vue";
+import ExtraLargeViewIcon from "../icons/ExtraLargeViewIcon.vue";
 import FileExtensionIcon from "../icons/FileExtensionIcon.vue";
 import ItemCheckBoxIcon from "../icons/ItemCheckBoxIcon.vue";
-import CompactViewIcon from "../icons/CompactViewIcon.vue";
+import LargeViewIcon from "../icons/LargeViewIcon.vue";
+import ListViewIcon from "../icons/ListViewIcon.vue";
+import MediumViewIcon from "../icons/MediumViewIcon.vue";
+import NavigationPaneIcon from "../icons/NavigationPaneIcon.vue";
+import PreviewPaneIcon from "../icons/PreviewPaneIcon.vue";
+import SmallViewIcon from "../icons/SmallViewIcon.vue";
 
 const isMenuOpen = ref(false);
 let _open = noop;
@@ -56,23 +58,21 @@ function closeMenu() {
   <DropdownMenu v-model:open="isMenuOpen">
     <DropdownMenuTrigger as-child>
       <button
-        class="cursor-pointer flex items-center gap-1.5 px-3 py-2 hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-        @pointerdown="openMenu"
-      >
+        class="flex cursor-pointer items-center gap-1.5 px-3 py-2 hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
+        @pointerdown="openMenu">
         <Icon :icon="ICONS['list']" />
         <span> View </span>
         <Icon :icon="ICONS['chevron-down']" />
       </button>
     </DropdownMenuTrigger>
     <OnClickOutside @trigger="closeMenu">
-      <DropdownMenuContent class="p-1.5 mt-1.5 bg-gray-100 dark:bg-[#090916bb]">
+      <DropdownMenuContent class="mt-1.5 bg-gray-100 p-1.5 dark:bg-[#090916bb]">
         <DropdownMenuGroup tabindex="1" class="min-w-[200px] text-sm">
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
-              <span class="p-0.5 rounded-full bg-[#41415ebb] dark:bg-[#eeeeee]"></span>
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
               <span>
                 <ExtraLargeViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -82,9 +82,8 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
-              <span class="p-0.5 rounded-full bg-[#41415ebb] dark:bg-[#eeeeee]"></span>
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
               <span>
                 <LargeViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -94,9 +93,8 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
-              <span class="p-0.5 rounded-full bg-[#41415ebb] dark:bg-[#eeeeee]"></span>
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
               <span>
                 <MediumViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -106,9 +104,8 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
-              <span class="p-0.5 rounded-full bg-[#41415ebb] dark:bg-[#eeeeee]"></span>
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
               <span>
                 <SmallViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -118,9 +115,8 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
-              <span class="p-0.5 rounded-full bg-[#41415ebb] dark:bg-[#eeeeee]"></span>
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
               <span>
                 <ListViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -130,9 +126,8 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
-              <span class="p-0.5 rounded-full bg-[#41415ebb] dark:bg-[#eeeeee]"></span>
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
               <span>
                 <DetailsViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -145,9 +140,8 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
-              <span class="p-0.5 rounded-full bg-[#41415ebb] dark:bg-[#eeeeee]"></span>
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
               <span>
                 <DetailsPaneIcon class="dark:text-[#eeeeee]" />
               </span>
@@ -157,9 +151,8 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
-              <span class="p-0.5 rounded-full bg-[#41415ebb] dark:bg-[#eeeeee]"></span>
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
               <span>
                 <PreviewPaneIcon class="w-full dark:text-[#eeeeee]" />
               </span>
@@ -174,10 +167,9 @@ function closeMenu() {
               <DropdownMenuSubTrigger as-child>
                 <button
                   tabindex="1"
-                  class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-                >
-                  <span class="p-0.5 bg-transparent"></span>
-                  <div class="w-full flex items-center justify-between">
+                  class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+                  <span class="bg-transparent p-0.5"></span>
+                  <div class="flex w-full items-center justify-between">
                     <span>Show</span>
                     <ChevronRight class="text-[#757575bb] dark:text-[#eeeeee]" />
                   </div>
@@ -189,8 +181,7 @@ function closeMenu() {
                     <DropdownMenuItem as-child>
                       <button
                         tabindex="1"
-                        class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-                      >
+                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
                         <CheckIcon />
                         <span>
                           <!-- <Icon :icon="ICONS['undo']"
@@ -206,8 +197,7 @@ function closeMenu() {
                     <DropdownMenuItem as-child>
                       <button
                         tabindex="1"
-                        class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-                      >
+                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
                         <CheckIcon />
                         <span>
                           <!-- <Icon :icon="ICONS['undo']"
@@ -223,8 +213,7 @@ function closeMenu() {
                     <DropdownMenuItem as-child>
                       <button
                         tabindex="1"
-                        class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-                      >
+                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
                         <CheckIcon />
                         <span>
                           <!-- <Icon :icon="ICONS['undo']"
@@ -237,8 +226,7 @@ function closeMenu() {
                     <DropdownMenuItem as-child>
                       <button
                         tabindex="1"
-                        class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-                      >
+                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
                         <CheckIcon />
                         <span>
                           <!-- <Icon :icon="ICONS['undo']"
@@ -251,8 +239,7 @@ function closeMenu() {
                     <DropdownMenuItem as-child>
                       <button
                         tabindex="1"
-                        class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-                      >
+                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
                         <CheckIcon />
                         <span>
                           <Icon :icon="ICONS['hidden-items']" class="text-[#41415ebb] dark:text-[#eeeeee]" />

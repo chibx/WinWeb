@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ICONS } from "@/utils/icons";
 import { Icon } from "@iconify/vue";
 import { OnClickOutside } from "@vueuse/components";
+import { ref } from "vue";
+
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -10,14 +11,15 @@ import {
   DropdownMenuGroup,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import { ICONS } from "@/utils/icons";
 import { callWithDelay, noop } from "@/utils/utils";
-import { ref } from "vue";
-import FEPinIcon from "../icons/FEPinIcon.vue";
+
 import FEGridSelectedIcon from "../icons/FEGridSelectedIcon.vue";
 import FEGridUnSelectedIcon from "../icons/FEGridUnSelectedIcon.vue";
 import FEInvertSelectedIcon from "../icons/FEInvertSelectedIcon.vue";
-import FEWrenchIcon from "../icons/FEWrenchIcon.vue";
+import FEPinIcon from "../icons/FEPinIcon.vue";
 import FESettingsIcon from "../icons/FESettingsIcon.vue";
+import FEWrenchIcon from "../icons/FEWrenchIcon.vue";
 
 const isMenuOpen = ref(false);
 let _open = noop;
@@ -45,19 +47,17 @@ function closeMenu() {
   <DropdownMenu v-model:open="isMenuOpen">
     <DropdownMenuTrigger as-child>
       <button
-        class="cursor-pointer flex items-center gap-1.5 p-2.5 rounded-[10px] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-      >
+        class="flex cursor-pointer items-center gap-1.5 rounded-[10px] p-2.5 hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
         <Icon :icon="ICONS['3dots']" />
       </button>
     </DropdownMenuTrigger>
     <OnClickOutside @trigger="closeMenu">
-      <DropdownMenuContent class="p-1.5 mt-1.5 bg-gray-100 dark:bg-[#090916bb]">
+      <DropdownMenuContent class="mt-1.5 bg-gray-100 p-1.5 dark:bg-[#090916bb]">
         <DropdownMenuGroup class="min-w-[200px] text-sm">
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
               <span>
                 <!-- <FEUndoIcon class="text-[#41415ebb] dark:text-[#eeeeee]" /> -->
                 <Icon :icon="ICONS['undo']" class="text-[#41415ebb] dark:text-[#eeeeee]" />
@@ -71,8 +71,7 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
               <span>
                 <FEPinIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -85,8 +84,7 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
               <span>
                 <FEGridSelectedIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -96,8 +94,7 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
               <span>
                 <FEGridUnSelectedIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -107,8 +104,7 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
               <span>
                 <FEInvertSelectedIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -121,8 +117,7 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
               <span>
                 <FEWrenchIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
@@ -132,8 +127,7 @@ function closeMenu() {
           <DropdownMenuItem as-child>
             <button
               tabindex="1"
-              class="cursor-pointer w-full flex gap-2.5 pl-2 py-2.5 focus:bg-[#e8e9e8] hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-            >
+              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
               <span>
                 <FESettingsIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>

@@ -18,8 +18,7 @@
       fill="none"
       stroke="currentColor"
       stroke-width="1.2"
-      stroke-dasharray="3 2"
-    />
+      stroke-dasharray="3 2" />
   </svg>
 </template>
 

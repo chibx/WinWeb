@@ -1,7 +1,9 @@
-import { reactive, ref, shallowRef } from "vue";
-import type { ApplicationProps, OpenWindow, OpenWindowDescriptorMap } from "./types";
 import { uid } from "uid";
+import { reactive, ref, shallowRef } from "vue";
+
 import { screenDimensions } from "@/utils/utils";
+
+import type { ApplicationProps, OpenWindow, OpenWindowDescriptorMap } from "./types";
 
 export const TASKBAR_HEIGHT = 50;
 

@@ -1,5 +1,6 @@
-import { delay, isHomeScreenLoading } from "@/utils/utils";
 import { defineAsyncComponent } from "vue";
+
+import { delay, isHomeScreenLoading } from "@/utils/utils";
 
 async function loadHomeScreen() {
   isHomeScreenLoading.value = true;

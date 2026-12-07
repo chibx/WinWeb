@@ -8,8 +8,7 @@
     stroke="currentColor"
     stroke-width="1.5"
     stroke-linecap="round"
-    stroke-linejoin="round"
-  >
+    stroke-linejoin="round">
     <circle cx="8" cy="8" r="2.5" />
     <circle cx="16" cy="8" r="2.5" />
     <circle cx="8" cy="16" r="2.5" />

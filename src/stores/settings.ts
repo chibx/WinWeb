@@ -1,8 +1,10 @@
-import { defineStore } from "pinia";
-import { useUser } from "./user";
 import { toReactive, useLocalStorage } from "@vueuse/core";
+import { defineStore } from "pinia";
+
 import type { Setting } from "@/types/config";
 import { DEFAULT_DESKTOP_CONFIG, DEFAULT_TASKBAR_CONFIG } from "@/utils/constants";
+
+import { useUser } from "./user";
 
 export const useSettings = defineStore("settings", () => {
   const user = useUser();

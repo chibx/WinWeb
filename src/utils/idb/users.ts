@@ -1,4 +1,5 @@
 import type { NewUser, User } from "@/types/idb";
+
 import { idb } from ".";
 
 export async function getUsers() {

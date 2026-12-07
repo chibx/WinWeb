@@ -8,8 +8,7 @@
     stroke="currentColor"
     stroke-width="1.5"
     stroke-linecap="round"
-    stroke-linejoin="round"
-  >
+    stroke-linejoin="round">
     <rect x="5.5" y="4" width="13" height="12" rx="2" />
     <path d="M7 19h10" />
   </svg>

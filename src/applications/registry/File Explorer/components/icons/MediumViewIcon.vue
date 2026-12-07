@@ -8,8 +8,7 @@
     stroke="currentColor"
     stroke-width="1.5"
     stroke-linecap="round"
-    stroke-linejoin="round"
-  >
+    stroke-linejoin="round">
     <rect x="7" y="5" width="10" height="8" rx="2" />
     <path d="M8 16h8" />
     <path d="M8 19h8" />

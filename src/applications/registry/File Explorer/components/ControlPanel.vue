@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { ICONS } from "@/utils/icons";
 import { Icon } from "@iconify/vue";
 import { ref } from "vue";
+
+import { ICONS } from "@/utils/icons";
 
 const curLocation = ref("Home");
 </script>
 
 <template>
-  <div class="w-full bg-[#eaeaea60] dark:bg-[#00000030] py-2.5">
+  <div class="w-full bg-[#eaeaea60] py-2.5 dark:bg-[#00000030]">
     <div class="controls px-2.5">
       <div class="nav flex items-center gap-1 text-black dark:text-white">
         <span>
@@ -23,17 +24,15 @@ const curLocation = ref("Home");
           <Icon :icon="ICONS['refresh']" height="20" width="20" />
         </span>
       </div>
-      <div class="filepath rounded-[5px] min-w-[300px]"></div>
+      <div class="filepath min-w-[300px] rounded-[5px]"></div>
       <div class="search rounded-[5px]">
         <input
           type="text"
-          class="text-black dark:text-white placeholder:text-black/60 dark:placeholder:text-white/60"
-          :placeholder="`Search ${curLocation}`"
-        />
+          class="text-black placeholder:text-black/60 dark:text-white dark:placeholder:text-white/60"
+          :placeholder="`Search ${curLocation}`" />
         <Icon
-          class="absolute top-1/2 -translate-y-1/2 right-2.5 text-black/60 dark:text-white"
-          :icon="ICONS['search']"
-        />
+          class="absolute top-1/2 right-2.5 -translate-y-1/2 text-black/60 dark:text-white"
+          :icon="ICONS['search']" />
       </div>
     </div>
   </div>

@@ -1,7 +1,9 @@
 import type { InjectionKey, Ref, ShallowReactive } from "vue";
+
 import type { ApplicationProps } from "@/applications/types";
-import type { ActionPanelOption, FileExplorerTabProp, PinnedPath } from "./types";
 import { noop } from "@/utils/utils";
+
+import type { ActionPanelOption, FileExplorerTabProp, PinnedPath } from "./types";
 
 // KEYZ
 export const PATH: InjectionKey<Ref<string>> = Symbol();

@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-import { showLoginForm } from "@/utils/utils";
 import { formatDate, useEventListener, useNow } from "@vueuse/core";
 import { computed } from "vue";
+
+import { showLoginForm } from "@/utils/utils";
 
 const now = useNow();
 const time = computed(() => formatDate(now.value, "HH:mm"));
@@ -15,9 +16,9 @@ useEventListener("keydown", (e) => {
 </script>
 
 <template>
-  <div class="h-full text-white flex flex-col gap-2.5 items-center pt-10 gothic-a1">
+  <div class="gothic-a1 flex h-full flex-col items-center gap-2.5 pt-10 text-white">
     <div class="text-9xl font-bold">{{ time }}</div>
-    <div class="text-2xl tracking-widest roboto">{{ dateStr }}</div>
+    <div class="roboto text-2xl tracking-widest">{{ dateStr }}</div>
   </div>
 </template>
 

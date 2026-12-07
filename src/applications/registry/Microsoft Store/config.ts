@@ -1,5 +1,5 @@
-import { rClick } from "@/utils/desktop";
 import type { ApplicationConfig } from "@/applications/types";
+import { rClick } from "@/utils/desktop";
 
 export default {
   install() {},

@@ -1,5 +1,7 @@
-import type { WinWebSchema } from "@/types/idb";
 import type { IDBPDatabase } from "idb";
+
+import type { WinWebSchema } from "@/types/idb";
+
 import { METADATA_IDX, NAME_USER_PID_IDX, USER_PARENT_IDX } from "../idb/files";
 
 export function initUserTable(database: IDBPDatabase<WinWebSchema>) {

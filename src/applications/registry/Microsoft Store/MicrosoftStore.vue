@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ref } from "vue";
+
 import type { ApplicationExpose, ApplicationProps } from "@/applications/types";
 
 const props = defineProps<ApplicationProps>();

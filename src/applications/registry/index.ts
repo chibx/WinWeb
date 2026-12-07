@@ -1,4 +1,5 @@
 import { defineAsyncComponent } from "vue";
+
 import type { Application } from "../types";
 
 export default [

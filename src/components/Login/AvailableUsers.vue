@@ -1,12 +1,13 @@
 <script lang="ts" setup>
-import ProfileIcon from "@/components/ProfileIcon.vue";
-import type { User } from "@/types/idb";
-import { ICONS } from "@/utils/icons";
-import { SELECTED_USER } from "@/utils/keys";
 import { Icon } from "@iconify/vue";
 import { onClickOutside } from "@vueuse/core";
 import { animate } from "motion";
 import { ref, inject, type Ref, useTemplateRef, watch } from "vue";
+
+import ProfileIcon from "@/components/ProfileIcon.vue";
+import type { User } from "@/types/idb";
+import { ICONS } from "@/utils/icons";
+import { SELECTED_USER } from "@/utils/keys";
 
 const props = defineProps<{
   users: User[];
@@ -41,35 +42,32 @@ watch(isClosed, (newVal) => {
 
 <template>
   <div ref="user-group-container" class="w-[200px] select-none">
-    <div class="overflow-hidden w-full">
+    <div class="w-full overflow-hidden">
       <div
         ref="user-list"
         :style="{ transform: `translateY(${translateY}px)` }"
-        class="user-group glass overflow-y-scroll h-fit max-h-[200px]"
-      >
+        class="user-group glass h-fit max-h-[200px] overflow-y-scroll">
         <!-- :style="{ '--group-height': `${translateY}px` }"  -->
         <button
           v-for="user in users"
           :key="user.id"
-          class="w-full h-fit transition duration-150 flex items-center gap-2.5 px-2.5 py-3 cursor-pointer"
-          @click="selectUser(user)"
-        >
-          <ProfileIcon class="icon w-[20px] h-[20px]" :src="user.avatar" />
+          class="flex h-fit w-full cursor-pointer items-center gap-2.5 px-2.5 py-3 transition duration-150"
+          @click="selectUser(user)">
+          <ProfileIcon class="icon h-[20px] w-[20px]" :src="user.avatar" />
           <span
             :title="selectedUser?.userName"
-            class="overflow-x-hidden max-w-[120px] text-ellipsis whitespace-nowrap"
+            class="max-w-[120px] overflow-x-hidden text-ellipsis whitespace-nowrap"
             >{{ user.userName }}</span
           >
         </button>
       </div>
     </div>
     <div
-      class="current-user-block cursor-pointer flex items-center justify-between gap-2.5 px-2.5 py-2.5"
-      @click="isClosed = !isClosed"
-    >
+      class="current-user-block flex cursor-pointer items-center justify-between gap-2.5 px-2.5 py-2.5"
+      @click="isClosed = !isClosed">
       <div class="flex items-center gap-2.5">
-        <ProfileIcon class="w-[20px] h-[20px]" :src="selectedUser?.avatar" />
-        <span :title="selectedUser?.userName" class="overflow-x-hidden max-w-[120px] text-ellipsis whitespace-nowrap">{{
+        <ProfileIcon class="h-[20px] w-[20px]" :src="selectedUser?.avatar" />
+        <span :title="selectedUser?.userName" class="max-w-[120px] overflow-x-hidden text-ellipsis whitespace-nowrap">{{
           selectedUser?.userName
         }}</span>
       </div>
@@ -78,8 +76,7 @@ watch(isClosed, (newVal) => {
         :icon="ICONS['chevron-down']"
         class="transition duration-500"
         :class="{ 'rotate-180': isClosed }"
-        :aria-label="isClosed ? 'Expand' : 'Collapse'"
-      />
+        :aria-label="isClosed ? 'Expand' : 'Collapse'" />
     </div>
   </div>
 </template>

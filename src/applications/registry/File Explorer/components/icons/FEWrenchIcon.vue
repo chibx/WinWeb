@@ -7,8 +7,7 @@
            C22.7 4.6 21.4 4 20 4 Z"
       stroke="currentColor"
       stroke-width="2"
-      stroke-linejoin="round"
-    />
+      stroke-linejoin="round" />
   </svg>
 </template>
 

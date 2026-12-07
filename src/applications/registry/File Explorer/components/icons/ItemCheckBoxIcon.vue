@@ -10,8 +10,7 @@
     stroke-width="1.2"
     stroke-linecap="round"
     stroke-linejoin="round"
-    xmlns:c2pa="http://c2pa.org/manifest"
-  >
+    xmlns:c2pa="http://c2pa.org/manifest">
     <defs>
       <mask id="wi-icb-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
         <rect width="20" height="20" fill="#fff" stroke="none" />
@@ -20,8 +19,7 @@
     </defs>
     <path
       mask="url(#wi-icb-cut)"
-      d="M2.5 5.5A1.5 1.5 0 0 1 4 4h3.2l1.6 1.8H16A1.5 1.5 0 0 1 17.5 7.3V14A1.5 1.5 0 0 1 16 15.5H4A1.5 1.5 0 0 1 2.5 14Z"
-    />
+      d="M2.5 5.5A1.5 1.5 0 0 1 4 4h3.2l1.6 1.8H16A1.5 1.5 0 0 1 17.5 7.3V14A1.5 1.5 0 0 1 16 15.5H4A1.5 1.5 0 0 1 2.5 14Z" />
     <rect x="9.5" y="9.5" width="8" height="8" rx="1.6" style="fill: var(--accent, #0067c0); stroke: none" />
     <path d="M11.5 13.6l1.5 1.5 3-3.3" style="stroke: var(--on-accent, #fff)" />
   </svg>

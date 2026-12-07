@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ICONS } from "@/utils/icons";
 import { Icon } from "@iconify/vue";
+import { ref } from "vue";
+
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -8,8 +9,8 @@ import {
   DropdownMenuItem,
   DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu";
+import { ICONS } from "@/utils/icons";
 import { callWithDelay, noop } from "@/utils/utils";
-import { ref } from "vue";
 
 const isMenuOpen = ref(false);
 let _open = noop;
@@ -35,9 +36,8 @@ function closeMenu() {
 
 <template>
   <button
-    class="cursor-pointer flex items-center gap-1.5 px-3 py-2 hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-    @pointerdown="openMenu"
-  >
+    class="flex cursor-pointer items-center gap-1.5 px-3 py-2 hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
+    @pointerdown="openMenu">
     <Icon :icon="ICONS['filter']" />
     <span> Filter </span>
     <!-- <Icon :icon="ICONS['chevron-down']" /> -->

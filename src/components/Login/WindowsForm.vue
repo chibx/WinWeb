@@ -1,16 +1,15 @@
 <script lang="ts" setup>
 import { Icon } from "@iconify/vue";
-import ProfileIcon from "@/components/ProfileIcon.vue";
-import LoginAvailableUsers from "@/components/Login/AvailableUsers.vue";
-
-import { storeToRefs } from "pinia";
-import { showLoginForm, isLoginSuccess, totalUsers, delay, hideLogin } from "@/utils/utils";
-import { useUser } from "@/stores/user";
-
-import { SELECTED_USER } from "@/utils/keys";
 import { useFocus, useEventListener } from "@vueuse/core";
+import { storeToRefs } from "pinia";
 import { useTemplateRef, ref, provide, watch, onMounted } from "vue";
+
+import LoginAvailableUsers from "@/components/Login/AvailableUsers.vue";
+import ProfileIcon from "@/components/ProfileIcon.vue";
+import { useUser } from "@/stores/user";
 import { ICONS } from "@/utils/icons";
+import { SELECTED_USER } from "@/utils/keys";
+import { showLoginForm, isLoginSuccess, totalUsers, delay, hideLogin } from "@/utils/utils";
 
 const userStore = useUser();
 const passwordEl = useTemplateRef("passwordEl");
@@ -56,9 +55,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="w-[600px] flex flex-col relative mt-40 gap-5 items-center">
-    <ProfileIcon class="login-profile w-[200px] h-[200px]" :src="selectedUser?.avatar" />
-    <span class="poppins text-white text-3xl">{{ selectedUser?.userName }}</span>
+  <div class="relative mt-40 flex w-[600px] flex-col items-center gap-5">
+    <ProfileIcon class="login-profile h-[200px] w-[200px]" :src="selectedUser?.avatar" />
+    <span class="poppins text-3xl text-white">{{ selectedUser?.userName }}</span>
     <!-- <div></div> -->
     <!-- <input type="text" class="password mt-5" v-model="password" placeholder="Enter your password" /> -->
     <div v-if="!isLoginSuccess">
@@ -72,34 +71,30 @@ onMounted(() => {
               label="Login Password"
               :type="isPasswordVisible ? 'text' : 'password'"
               placeholder="Enter your password"
-              @keypress.enter="validatePassword"
-            />
+              @keypress.enter="validatePassword" />
 
             <Icon
               v-if="isValidating"
-              class="absolute top-1/2 -translate-y-1/2 right-3.5"
+              class="absolute top-1/2 right-3.5 -translate-y-1/2"
               :icon="ICONS['circle']"
               width="25"
-              height="25"
-            />
+              height="25" />
             <button
               v-else
-              class="absolute top-1/2 -translate-y-1/2 right-3.5"
+              class="absolute top-1/2 right-3.5 -translate-y-1/2"
               :aria-label="isPasswordVisible ? 'Hide Password' : 'Show Password'"
               :title="isPasswordVisible ? 'Hide Password' : 'Show Password'"
-              @click="isPasswordVisible = !isPasswordVisible"
-            >
+              @click="isPasswordVisible = !isPasswordVisible">
               <Icon :icon="isPasswordVisible ? ICONS['eye-closed'] : ICONS['eye-open']" width="25" height="25" />
             </button>
           </div>
-          <div v-if="selectedUser?.userName == 'User'" class="roboto font-light tracking-wide text-center mt-2.5">
+          <div v-if="selectedUser?.userName == 'User'" class="roboto mt-2.5 text-center font-light tracking-wide">
             Your default password is {{ selectedUser?.password }}
           </div>
         </div>
         <div
           v-else
-          class="password-error h-full w-[600px] flex flex-col relative gap-5 items-center justify-center text-center"
-        >
+          class="password-error relative flex h-full w-[600px] flex-col items-center justify-center gap-5 text-center">
           <div>
             <div>The password you put is incorrect!</div>
             <div>Please try again</div>
@@ -110,11 +105,11 @@ onMounted(() => {
     </div>
     <div v-else-if="isLoginSuccess" class="mt-5 flex flex-col items-center justify-center">
       <Icon :icon="ICONS['spinner']" width="50" height="50" />
-      <div class="text-center font-medium roboto tracking-wider text-3xl mt-6">Welcome</div>
+      <div class="roboto mt-6 text-center text-3xl font-medium tracking-wider">Welcome</div>
     </div>
   </div>
 
-  <LoginAvailableUsers v-if="!isLoginSuccess" :users="totalUsers" class="fixed left-2.5 bottom-7" />
+  <LoginAvailableUsers v-if="!isLoginSuccess" :users="totalUsers" class="fixed bottom-7 left-2.5" />
   <!-- <DotLoader style="--uib-size: 50px;" /> -->
 </template>
 

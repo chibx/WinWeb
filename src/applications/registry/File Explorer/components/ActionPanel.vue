@@ -1,16 +1,18 @@
 <script setup lang="ts">
+import { Icon } from "@iconify/vue";
+
 import { Separator } from "@/components/ui/separator";
 import { ICONS } from "@/utils/icons";
-import { Icon } from "@iconify/vue";
+
+import ActionDot from "./action-panel/ActionDot.vue";
+import ActionFilter from "./action-panel/ActionFilter.vue";
 import ActionNew from "./action-panel/ActionNew.vue";
 import ActionSort from "./action-panel/ActionSort.vue";
 import ActionView from "./action-panel/ActionView.vue";
-import ActionFilter from "./action-panel/ActionFilter.vue";
-import ActionDot from "./action-panel/ActionDot.vue";
 </script>
 
 <template>
-  <div class="w-full bg-white dark:bg-transparent px-2 py-1.5 border-y border-[#c9c9c9] dark:border-white/50">
+  <div class="w-full border-y border-[#c9c9c9] bg-white px-2 py-1.5 dark:border-white/50 dark:bg-transparent">
     <div class="w-full overflow-x-auto">
       <div class="flex gap-2">
         <div class="flex gap-2.5 text-gray-950 dark:text-white">

@@ -1,7 +1,9 @@
 import type { InjectionKey, Ref } from "vue";
-import type { FunctionHandler } from "./utils";
+
 import type { OpenWindow } from "@/applications/types";
 import type { User } from "@/types/idb";
+
+import type { FunctionHandler } from "./utils";
 
 const SELECTED_USER: InjectionKey<Ref<User | null>> = Symbol();
 const CLOSE_REQUEST: InjectionKey<() => void> = Symbol();

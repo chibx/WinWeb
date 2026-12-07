@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-import { inject } from "vue";
 import { Icon } from "@iconify/vue";
-import { WINDOW_PROPS } from "@/utils/keys";
+import { inject } from "vue";
+
 import { ICONS } from "@/utils/icons";
+import { WINDOW_PROPS } from "@/utils/keys";
 const props = inject(WINDOW_PROPS)!;
 </script>
 

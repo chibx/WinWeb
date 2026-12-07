@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-import { useDragPane } from "@/composables/desktop";
-import type { DragPaneCoords } from "@/types/desktop";
 import { useEventListener } from "@vueuse/core";
 import { useTemplateRef, ref } from "vue";
+
+import { useDragPane } from "@/composables/desktop";
+import type { DragPaneCoords } from "@/types/desktop";
 
 const props = defineProps<{
   canDrag?: (e: MouseEvent) => boolean;
@@ -24,8 +25,7 @@ const [dragEl, coords, isActive] = useDragPane({ canDrag: props.canDrag, onMove:
       height: `${coords.height}px`,
       left: `${coords.left}px`,
       top: `${coords.top}px`,
-    }"
-  ></div>
+    }"></div>
 
   <slot />
 </template>

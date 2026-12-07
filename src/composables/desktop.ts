@@ -1,7 +1,8 @@
-import type { DragPaneCoords } from "@/types/desktop";
-import { noop_true } from "@/utils/utils";
 import { useEventListener } from "@vueuse/core";
 import { reactive, ref } from "vue";
+
+import type { DragPaneCoords } from "@/types/desktop";
+import { noop_true } from "@/utils/utils";
 
 type useDragPaneOptions = {
   canDrag?: (e: MouseEvent) => boolean;

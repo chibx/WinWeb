@@ -1,7 +1,8 @@
 <script lang="ts" setup>
+import { computed } from "vue";
+
 import { getAppWindows, openApp } from "@/applications";
 import type { TaskBarIcon } from "@/types/taskbar";
-import { computed } from "vue";
 const props = defineProps<TaskBarIcon>();
 const openWindows = getAppWindows();
 const openInstances = computed(() => {
@@ -26,15 +27,14 @@ function iconClick() {
 
 <template>
   <div
-    class="icon moving w-[50px] h-[50px] relative p-2.5 cursor-pointer flex justify-center"
+    class="icon moving relative flex h-[50px] w-[50px] cursor-pointer justify-center p-2.5"
     :data-name="name"
     :aria-label="name"
     :title="name"
     @click="iconClick"
     @auxclick="openApp(name)"
-    @contextmenu.prevent="rClick"
-  >
-    <img class="-mt-0.5 w-[25px] h-[25px]" :src="icon" :alt="name" draggable="false" />
+    @contextmenu.prevent="rClick">
+    <img class="-mt-0.5 h-[25px] w-[25px]" :src="icon" :alt="name" draggable="false" />
 
     <div class="app-open-indicator" :class="{ active: openInstances.length > 0 }"></div>
   </div>

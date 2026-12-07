@@ -8,8 +8,7 @@
            L9.6 5.6 L14.2 7.2 Z"
       stroke="currentColor"
       stroke-width="1.6"
-      stroke-linejoin="round"
-    />
+      stroke-linejoin="round" />
   </svg>
 </template>
 

@@ -1,14 +1,15 @@
 <script lang="ts" setup>
-import { useTaskbar } from "@/stores/taskbar";
-import { useStartMenu } from "@/stores/startmenu";
-import { ICONS } from "@/utils/icons";
-import { delay } from "@/utils/utils";
 import { Icon } from "@iconify/vue";
 import { onClickOutside, onKeyPressed, useElementBounding, useEventListener } from "@vueuse/core";
+import { storeToRefs } from "pinia";
 import { computed, onMounted, type CSSProperties } from "vue";
 import { watch } from "vue";
 import { ref } from "vue";
-import { storeToRefs } from "pinia";
+
+import { useStartMenu } from "@/stores/startmenu";
+import { useTaskbar } from "@/stores/taskbar";
+import { ICONS } from "@/utils/icons";
+import { delay } from "@/utils/utils";
 
 // defineProps<StartMenuProps>();
 
@@ -64,22 +65,20 @@ const bgStyles = computed<CSSProperties>(() => {
 <template>
   <div
     ref="startMenuEl"
-    class="start-menu w-[600px] h-150 rounded-lg p-5"
+    class="start-menu h-150 w-[600px] rounded-lg p-5"
     :style="{
       position: 'absolute',
       // left: trueLeft + 'px',
       transform: `translateX(${trueLeft}px)`,
       bottom: '70px',
       ...bgStyles,
-    }"
-  >
+    }">
     <div class="flex flex-col gap-5">
       <div class="relative">
         <input name="start-search" type="text" class="start-search" placeholder="Search for anything..." />
         <Icon
-          class="absolute text-blue-600 left-2.5 top-1/2 -translate-y-1/2 h-[20px] w-[20px]"
-          :icon="ICONS['search']"
-        />
+          class="absolute top-1/2 left-2.5 h-[20px] w-[20px] -translate-y-1/2 text-blue-600"
+          :icon="ICONS['search']" />
       </div>
     </div>
   </div>
