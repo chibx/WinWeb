@@ -1,43 +1,48 @@
 <script setup lang="ts">
-import { ICONS } from '@/utils/icons';
-import { Icon } from '@iconify/vue';
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuGroup } from "@/components/ui/dropdown-menu"
-import { callWithDelay, noop } from '@/utils/utils';
-import { ref } from 'vue';
+import { ICONS } from "@/utils/icons";
+import { Icon } from "@iconify/vue";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuGroup,
+} from "@/components/ui/dropdown-menu";
+import { callWithDelay, noop } from "@/utils/utils";
+import { ref } from "vue";
 
+const isMenuOpen = ref(false);
+let _open = noop;
 
-const isMenuOpen = ref(false)
-let _open = noop
-
-let _close = noop
+let _close = noop;
 
 function openMenu() {
-    _close()
-    if (isMenuOpen.value) return;
-    _open = callWithDelay(() => {
-        isMenuOpen.value = true
-    }, 200)
+  _close();
+  if (isMenuOpen.value) return;
+  _open = callWithDelay(() => {
+    isMenuOpen.value = true;
+  }, 200);
 }
 
 function closeMenu() {
-    _open()
-    if (!isMenuOpen.value) return;
-    _close = callWithDelay(() => {
-        isMenuOpen.value = false
-    }, 200)
+  _open();
+  if (!isMenuOpen.value) return;
+  _close = callWithDelay(() => {
+    isMenuOpen.value = false;
+  }, 200);
 }
 </script>
 
 <template>
-    <button class="cursor-pointer flex items-center gap-1.5 px-3 py-2 hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
-        @pointerdown="openMenu">
-        <Icon :icon="ICONS['filter']" />
-        <span>
-            Filter
-        </span>
-        <!-- <Icon :icon="ICONS['chevron-down']" /> -->
-    </button>
-    <!-- <DropdownMenu v-model:open="isMenuOpen">
+  <button
+    class="cursor-pointer flex items-center gap-1.5 px-3 py-2 hover:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]"
+    @pointerdown="openMenu"
+  >
+    <Icon :icon="ICONS['filter']" />
+    <span> Filter </span>
+    <!-- <Icon :icon="ICONS['chevron-down']" /> -->
+  </button>
+  <!-- <DropdownMenu v-model:open="isMenuOpen">
         <DropdownMenuTrigger as-child>
         </DropdownMenuTrigger>
         <OnClickOutside @trigger="closeMenu">

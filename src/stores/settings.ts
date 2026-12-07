@@ -5,15 +5,15 @@ import type { Setting } from "@/types/config";
 import { DEFAULT_DESKTOP_CONFIG, DEFAULT_TASKBAR_CONFIG } from "@/utils/constants";
 
 export const useSettings = defineStore("settings", () => {
-    const user = useUser();
-    const settings = toReactive(
-        useLocalStorage<Setting>(() => `user-${user.currentUser?.id}`, {
-            taskbar: DEFAULT_TASKBAR_CONFIG,
-            desktop: DEFAULT_DESKTOP_CONFIG,
-        }),
-    );
+  const user = useUser();
+  const settings = toReactive(
+    useLocalStorage<Setting>(() => `user-${user.currentUser?.id}`, {
+      taskbar: DEFAULT_TASKBAR_CONFIG,
+      desktop: DEFAULT_DESKTOP_CONFIG,
+    }),
+  );
 
-    return {
-        config: settings,
-    };
+  return {
+    config: settings,
+  };
 });

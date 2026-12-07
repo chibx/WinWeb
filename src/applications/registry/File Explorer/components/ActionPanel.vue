@@ -1,78 +1,77 @@
 <script setup lang="ts">
-import { Separator } from '@/components/ui/separator';
-import { ICONS } from '@/utils/icons';
-import { Icon } from '@iconify/vue';
-import ActionNew from './action-panel/ActionNew.vue';
-import ActionSort from './action-panel/ActionSort.vue';
-import ActionView from './action-panel/ActionView.vue';
-import ActionFilter from './action-panel/ActionFilter.vue';
-import ActionDot from './action-panel/ActionDot.vue';
-
+import { Separator } from "@/components/ui/separator";
+import { ICONS } from "@/utils/icons";
+import { Icon } from "@iconify/vue";
+import ActionNew from "./action-panel/ActionNew.vue";
+import ActionSort from "./action-panel/ActionSort.vue";
+import ActionView from "./action-panel/ActionView.vue";
+import ActionFilter from "./action-panel/ActionFilter.vue";
+import ActionDot from "./action-panel/ActionDot.vue";
 </script>
 
 <template>
-    <div class="w-full bg-white dark:bg-transparent px-2 py-1.5 border-y border-[#c9c9c9] dark:border-white/50">
-        <div class="w-full overflow-x-auto">
-            <div class="flex gap-2">
-                <div class="flex gap-2.5 text-gray-950 dark:text-white">
-                    <ActionNew />
-                    <Separator class="bg-[#eeeeee] dark:bg-[#58588ebb]" orientation="vertical" />
-                </div>
-                <div class="flex items-center gap-2 text-gray-950 dark:text-white">
-                    <button class="sq-menu-btn">
-                        <Icon :icon="ICONS['scissors']" />
-                    </button>
-                    <button class="sq-menu-btn">
-                        <Icon :icon="ICONS['copy']" />
-                    </button>
-                    <button class="sq-menu-btn">
-                        <Icon :icon="ICONS['paste']" />
-                    </button>
-                    <button class="sq-menu-btn">
-                        <Icon :icon="ICONS['rename']" />
-                    </button>
-                    <button class="sq-menu-btn">
-                        <Icon :icon="ICONS['share']" />
-                    </button>
-                    <button class="sq-menu-btn">
-                        <Icon :icon="ICONS['delete']" />
-                    </button>
-                    <Separator class="bg-[#eeeeee] dark:bg-[#58588ebb]" orientation="vertical" />
-                </div>
-                <div class="flex gap-1.5 text-gray-950 dark:text-white">
-                    <ActionSort />
-                    <ActionView />
-                    <ActionFilter />
-                    <Separator class="bg-[#eeeeee] dark:bg-[#58588ebb]" orientation="vertical" />
-                </div>
-                <div class="flex items-center">
-                    <ActionDot />
-                </div>
-            </div>
+  <div class="w-full bg-white dark:bg-transparent px-2 py-1.5 border-y border-[#c9c9c9] dark:border-white/50">
+    <div class="w-full overflow-x-auto">
+      <div class="flex gap-2">
+        <div class="flex gap-2.5 text-gray-950 dark:text-white">
+          <ActionNew />
+          <Separator class="bg-[#eeeeee] dark:bg-[#58588ebb]" orientation="vertical" />
         </div>
+        <div class="flex items-center gap-2 text-gray-950 dark:text-white">
+          <button class="sq-menu-btn">
+            <Icon :icon="ICONS['scissors']" />
+          </button>
+          <button class="sq-menu-btn">
+            <Icon :icon="ICONS['copy']" />
+          </button>
+          <button class="sq-menu-btn">
+            <Icon :icon="ICONS['paste']" />
+          </button>
+          <button class="sq-menu-btn">
+            <Icon :icon="ICONS['rename']" />
+          </button>
+          <button class="sq-menu-btn">
+            <Icon :icon="ICONS['share']" />
+          </button>
+          <button class="sq-menu-btn">
+            <Icon :icon="ICONS['delete']" />
+          </button>
+          <Separator class="bg-[#eeeeee] dark:bg-[#58588ebb]" orientation="vertical" />
+        </div>
+        <div class="flex gap-1.5 text-gray-950 dark:text-white">
+          <ActionSort />
+          <ActionView />
+          <ActionFilter />
+          <Separator class="bg-[#eeeeee] dark:bg-[#58588ebb]" orientation="vertical" />
+        </div>
+        <div class="flex items-center">
+          <ActionDot />
+        </div>
+      </div>
     </div>
+  </div>
 </template>
 
 <style scoped>
 .sq-menu-btn {
-    cursor: pointer;
-    padding: 10px;
-    border-radius: calc(0.625rem - 2px);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: calc(0.625rem - 2px);
 }
 
 .active-menu-btn {
-    background-color: #eeeeee;
+  background-color: #eeeeee;
 }
 
 .dark .active-menu-btn {
-    background-color: #41415ebb;
+  background-color: #41415ebb;
 }
 
 .sq-menu-btn:hover {
-    background-color: #eeeeee;
+  background-color: #eeeeee;
 }
 
 .dark .sq-menu-btn:hover {
-    background-color: #41415ebb;
+  background-color: #41415ebb;
 }
 </style>

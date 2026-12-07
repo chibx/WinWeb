@@ -10,34 +10,34 @@ import { getDataFromProps, PATH, TAB_KEY, TABS } from "./utils";
 
 const props = defineProps<ApplicationProps>();
 const rect: ApplicationExpose = {
-    minHeight: ref(0),
-    minWidth: ref(0),
+  minHeight: ref(0),
+  minWidth: ref(0),
 };
 defineExpose(rect);
 
 const initialEntry: FileExplorerTabProp = {
-    key: uid(),
-    path: getDataFromProps(props),
+  key: uid(),
+  path: getDataFromProps(props),
 };
 const tabs = shallowReactive<FileExplorerTabProp[]>([initialEntry]);
 const tabKey = ref(initialEntry.key);
 const $path = computed({
-    get: () => {
-        const currentTab = tabs.find((tab) => {
-            return tab.key === tabKey.value;
-        })?.path;
+  get: () => {
+    const currentTab = tabs.find((tab) => {
+      return tab.key === tabKey.value;
+    })?.path;
 
-        return currentTab || "Home";
-    },
-    set: (val) => {
-        const currentTab = tabs.find((tab) => {
-            return tab.key === tabKey.value;
-        });
+    return currentTab || "Home";
+  },
+  set: (val) => {
+    const currentTab = tabs.find((tab) => {
+      return tab.key === tabKey.value;
+    });
 
-        if (currentTab) {
-            currentTab.path = val;
-        }
-    },
+    if (currentTab) {
+      currentTab.path = val;
+    }
+  },
 });
 
 const pinned = ref([]);
@@ -48,31 +48,31 @@ provide(TAB_KEY, tabKey);
 </script>
 
 <template>
-    <div class="file-exp w-full h-full flex flex-col">
-        <FileExplorerMenuBar />
-        <KeepAlive>
-            <template v-for="tab in tabs">
-                <FileExplorerTab v-if="tabKey === tab.key" :key="tab.key" />
-            </template>
-        </KeepAlive>
+  <div class="file-exp w-full h-full flex flex-col">
+    <FileExplorerMenuBar />
+    <KeepAlive>
+      <template v-for="tab in tabs">
+        <FileExplorerTab v-if="tabKey === tab.key" :key="tab.key" />
+      </template>
+    </KeepAlive>
 
-        <!-- <div class="h-full w-full">
+    <!-- <div class="h-full w-full">
             <FileExplorerTopMenu />
         </div> -->
-    </div>
+  </div>
 </template>
 
 <style scoped>
 :global(:root) {
-    --exp-bg: white;
+  --exp-bg: white;
 }
 
 :global(.dark) {
-    --exp-bg: #0a0a1aec;
+  --exp-bg: #0a0a1aec;
 }
 
 .file-exp {
-    background-color: var(--exp-bg);
-    backdrop-filter: blur(10px);
+  background-color: var(--exp-bg);
+  backdrop-filter: blur(10px);
 }
 </style>

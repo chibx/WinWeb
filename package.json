@@ -10,7 +10,7 @@
     "type-check": "vue-tsc --build",
     "lint:oxlint": "oxlint . --fix -D correctness --ignore-path .gitignore",
     "lint:eslint": "eslint . --fix",
-    "format": "prettier --write src/"
+    "format": "oxfmt src/"
   },
   "dependencies": {
     "@formkit/auto-animate": "0.11.0",
@@ -42,8 +42,8 @@
     "eslint-plugin-oxlint": "1.95.0",
     "eslint-plugin-vue": "10.12.1",
     "npm-run-all2": "9.1.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "1.95.0",
-    "prettier": "3.10.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",

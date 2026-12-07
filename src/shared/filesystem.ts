@@ -1,6 +1,6 @@
 /** Filesystem implementation using IDB Storage */
 const fs = {
-    create() {},
+  create() {},
 
-    write() {},
+  write() {},
 };

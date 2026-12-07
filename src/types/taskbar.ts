@@ -1,17 +1,17 @@
 export type TaskBarIcon = {
-    name: string;
-    icon: string;
-    pinned?: boolean;
-    rClick(): Promise<TaskBarMenu[]>;
+  name: string;
+  icon: string;
+  pinned?: boolean;
+  rClick(): Promise<TaskBarMenu[]>;
 };
 
 export type TaskBarMenu = {
-    group: string;
-    fields: TaskBarMenuField[];
+  group: string;
+  fields: TaskBarMenuField[];
 };
 
 type TaskBarMenuField = {
-    name: string;
-    title?: string;
-    onclick(): void;
+  name: string;
+  title?: string;
+  onclick(): void;
 };
