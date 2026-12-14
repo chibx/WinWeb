@@ -6,7 +6,7 @@ import type { TaskBarIcon } from "@/types/taskbar";
 const props = defineProps<TaskBarIcon>();
 const openWindows = getAppWindows();
 const openInstances = computed(() => {
-  return openWindows.value.filter((win) => win.name === props.name);
+  return openWindows.filter((win) => win.name === props.name);
 });
 
 function iconClick() {
@@ -14,7 +14,7 @@ function iconClick() {
   if (numOfInstances > 0) {
     if (numOfInstances === 1) {
       if (openInstances.value[0]) {
-        openInstances.value[0].isMinimized.value = false;
+        openInstances.value[0].isMinimized = false;
       }
     } else {
       // TODO: Do something

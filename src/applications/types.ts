@@ -17,7 +17,7 @@ export type Application = {
 };
 
 // interface SpecialComponent extends DefineComponent<ApplicationProps, ApplicationExpose, {}, {}, {}, {}, {}, {}, string, {}, {}, {}, {}, {}, {}, string, {}> { }
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+/// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export type SpecialComponent = DefineComponent<ApplicationProps, ApplicationExpose, {}, {}, {}>;
 export type PromiseOrNot<T> = Promise<T> | T;
 
@@ -50,10 +50,10 @@ export type ApplicationProps = {
 export type OpenWindow = {
   id: string;
   name: string;
-  zIndex: Ref<number>;
-  isActive: Ref<boolean>;
-  isMinimized: Ref<boolean>;
-  isMaximized: Ref<boolean>;
+  zIndex: number;
+  isActive: boolean;
+  isMinimized: boolean;
+  isMaximized: boolean;
   /** Coordinate and size of the width */
   coords: {
     x: number;
@@ -62,12 +62,4 @@ export type OpenWindow = {
     height: number;
   };
   props: ApplicationProps;
-};
-
-export type OpenWindowDescriptorMap = {
-  [key in keyof OpenWindow]:
-    | PropertyDescriptor
-    | {
-        value: OpenWindow[key];
-      };
 };

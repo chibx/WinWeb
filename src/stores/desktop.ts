@@ -6,7 +6,7 @@ import { useSettings } from "./settings";
 export const useDesktop = defineStore("desktop", () => {
   const desktopIcons = ref<[][]>([]);
   const settings = useSettings();
-  const config = computed(() => settings.config.desktop);
+  const config = computed(() => settings.desktop);
   // TODO Implement a background ref for this store
   // const config = reactive<DesktopConfig>({});
   const desktopVars = computed(() => {

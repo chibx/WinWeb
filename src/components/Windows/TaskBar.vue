@@ -15,6 +15,7 @@ import { battery, delay } from "@/utils/utils";
 
 const taskbar = useTaskbar();
 const startMenu = useStartMenu();
+const startMenuIcon = useTemplateRef("startMenuIconRef");
 
 // const taskbarEl = useTemplateRef("taskbar");
 // const rightBar = useTemplateRef("taskbar-right");
@@ -62,6 +63,8 @@ watch(isCentered, async () => {
 
 onMounted(() => {
   animateBar(0.3);
+
+  startMenu.startMenuIcon = startMenuIcon.value?.$el;
 });
 </script>
 

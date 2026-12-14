@@ -42,12 +42,8 @@ export type DesktopIconMenu = {
 
 export type StartMenuStyles = {
   bgColor: [number, number, number];
-  /** Value should be from __0__ to __100__ */
+  /** Value should be from __0__ to __1__ */
   opacity: number;
-  /** Gradient has a higher precedence
-   *  Set to none
-   */
-  gradient?: string;
 };
 
 // export type StartMenuProps = {

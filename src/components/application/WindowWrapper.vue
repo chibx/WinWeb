@@ -13,8 +13,8 @@ import { createHandler, screenDimensions } from "@/utils/utils";
 const props = defineProps<OpenWindow>();
 const appWindowEl = useTemplateRef("window");
 const openWindows = getAppWindows();
-const currentWindow = openWindows.value.find((el) => el.id === props.id) as OpenWindow;
-const { name, coords, isMaximized, isMinimized } = currentWindow;
+const currentWindow = openWindows.find((el) => el.id === props.id) as OpenWindow;
+const { name, coords } = currentWindow;
 const $app = getAppByName(props.name);
 const instance = $app?.instance as unknown as SpecialComponent;
 const [listener, closeHandler] = createHandler();
@@ -43,81 +43,91 @@ async function requestClose() {
         { duration: 0.1 },
       );
     }
-    openWindows.value = openWindows.value.filter((el) => el.id !== props.id);
+
+    const index = openWindows.findIndex((el) => el.id !== props.id);
+    if (index != -1) {
+      openWindows.splice(index, 1);
+    }
   }
 }
 
 // The minimize animation implementation
-watch(isMinimized, (newVal, _, onCleanup) => {
-  if (!appWindowEl.value) return;
+watch(
+  () => currentWindow.isMinimized,
+  (newVal, _, onCleanup) => {
+    if (!appWindowEl.value) return;
 
-  const appTaskIconX = getTaskIconX(name);
-  const inBounds = !!appTaskIconX && appTaskIconX > coords.x && appTaskIconX < coords.x + coords.width;
-  const { width, height } = screenDimensions;
-  const { pushX, pushY } = pushCoords(width, height);
-  const targetX = inBounds ? coords.x : appTaskIconX;
-  const targetY = coords.y + coords.height * 2; // Approximates translateY(200%)
-  const endWidth = isMaximized.value ? coords.width * (width / (coords.width + pushX)) : coords.width;
-  const endHeight = isMaximized.value ? coords.height * (height / (coords.height + pushY)) : coords.height;
+    const appTaskIconX = getTaskIconX(name);
+    const inBounds = !!appTaskIconX && appTaskIconX > coords.x && appTaskIconX < coords.x + coords.width;
+    const { width, height } = screenDimensions;
+    const { pushX, pushY } = pushCoords(width, height);
+    const targetX = inBounds ? coords.x : appTaskIconX;
+    const targetY = coords.y + coords.height * 2; // Approximates translateY(200%)
+    const endWidth = currentWindow.isMaximized ? coords.width * (width / (coords.width + pushX)) : coords.width;
+    const endHeight = currentWindow.isMaximized ? coords.height * (height / (coords.height + pushY)) : coords.height;
 
-  const animation = animate(
-    appWindowEl.value,
-    newVal
-      ? {
-          left: `${targetX}px`,
-          top: `${targetY}px`,
-          width: "0px",
-          height: "0px",
-          opacity: 0,
-        }
-      : {
-          left: `${coords.x}px`,
-          top: `${coords.y}px`,
-          width: `${endWidth}px`,
-          height: `${endHeight}px`,
-          opacity: 1,
+    const animation = animate(
+      appWindowEl.value,
+      newVal
+        ? {
+            left: `${targetX}px`,
+            top: `${targetY}px`,
+            width: "0px",
+            height: "0px",
+            opacity: 0,
+          }
+        : {
+            left: `${coords.x}px`,
+            top: `${coords.y}px`,
+            width: `${endWidth}px`,
+            height: `${endHeight}px`,
+            opacity: 1,
+          },
+      {
+        duration: newVal ? 0.35 : 0.2,
+        opacity: {
+          duration: 0.2,
         },
-    {
-      duration: newVal ? 0.35 : 0.2,
-      opacity: {
-        duration: 0.2,
       },
-    },
-  );
+    );
 
-  onCleanup(animation.stop);
-});
+    onCleanup(animation.stop);
+  },
+);
 
 // The maximize animation implementation
-watch(isMaximized, (newVal, _, onCleanup) => {
-  if (!appWindowEl.value) return;
+watch(
+  () => currentWindow.isMaximized,
+  (newVal, _, onCleanup) => {
+    if (!appWindowEl.value) return;
 
-  const { width, height } = screenDimensions;
-  const { pushX, pushY } = pushCoords(width, height);
+    const { width, height } = screenDimensions;
+    const { pushX, pushY } = pushCoords(width, height);
 
-  const scaleX = width / (coords.width + pushX);
-  const scaleY = height / (coords.height + pushY);
+    const scaleX = width / (coords.width + pushX);
+    const scaleY = height / (coords.height + pushY);
 
-  const targetLeft = coords.x - (scaleX - 1) * (coords.width / 2);
-  const targetTop = coords.y - (scaleY - 1) * (coords.height / 2);
-  const targetWidth = coords.width * scaleX;
-  const targetHeight = coords.height * scaleY;
+    const targetLeft = coords.x - (scaleX - 1) * (coords.width / 2);
+    const targetTop = coords.y - (scaleY - 1) * (coords.height / 2);
+    const targetWidth = coords.width * scaleX;
+    const targetHeight = coords.height * scaleY;
 
-  const animation = animate(
-    appWindowEl.value,
-    {
-      left: newVal ? [`${coords.x}px`, `${targetLeft}px`] : `${coords.x}px`,
-      top: newVal ? [`${coords.y}px`, `${targetTop}px`] : `${coords.y}px`,
-      width: newVal ? [`${coords.width}px`, `${targetWidth}px`] : `${coords.width}px`,
-      height: newVal ? [`${coords.height}px`, `${targetHeight}px`] : `${coords.height}px`,
-    },
-    {
-      duration: 0.1,
-    },
-  );
+    const animation = animate(
+      appWindowEl.value,
+      {
+        left: newVal ? [`${coords.x}px`, `${targetLeft}px`] : `${coords.x}px`,
+        top: newVal ? [`${coords.y}px`, `${targetTop}px`] : `${coords.y}px`,
+        width: newVal ? [`${coords.width}px`, `${targetWidth}px`] : `${coords.width}px`,
+        height: newVal ? [`${coords.height}px`, `${targetHeight}px`] : `${coords.height}px`,
+      },
+      {
+        duration: 0.1,
+      },
+    );
 
-  onCleanup(animation.stop);
-});
+    onCleanup(animation.stop);
+  },
+);
 
 function pushCoords(width: number, height: number) {
   // PushX and PushY are the amount pixels we would translate the app window to centralize the window on the X and Y coordinate

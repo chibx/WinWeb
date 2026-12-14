@@ -19,7 +19,7 @@ const taskbar = useTaskbar();
 const startMenu = useStartMenu();
 const { startMenuIcon } = storeToRefs(startMenu);
 // const { left, update } = useElementBounding(startMenuIcon);
-const { left, update } = useElementBounding(() => startMenuIcon.value);
+const { left, x, update } = useElementBounding(() => startMenuIcon.value);
 update();
 onClickOutside(
   startMenuEl,
@@ -35,41 +35,33 @@ useEventListener("keydown", (e) => {
   }
 });
 
-// watch(
-//     () => taskbar.config.iconPosition,
-//     () => {
-//         delay(350).then(update);
-//     },
-// );
-
 // TODO Handle the case of when users change taskbar position
 const trueLeft = computed(() => {
-  return taskbar.config.iconPosition === "center" ? left.value - 100 : left.value + 20;
+  return taskbar.config.iconPosition === "center" ? "translateX(50%)" : "translateX(50px)";
 });
 
 const bgStyles = computed<CSSProperties>(() => {
-  if (startMenu.styles.gradient) {
+  if (startMenu.styles.bgColor) {
+    const [r, g, b] = startMenu.styles.bgColor;
     return {
       // TODO:  Make the gradient possibly and array of gradients
-      backgroundImage: rgbToHex(...startMenu.styles.bgColor),
+      backgroundColor: `rgba(${r}, ${g}, ${b}, ${Math.min(Math.abs(startMenu.styles.opacity), 1)})`,
+      // backgroundColor: hex,
     };
   }
-  // const [r, g, b] = startMenuStyles.bgColor;
 
-  return {
-    // backgroundColor: mat2Color(r, g, b, startMenuStyles.opacity),
-  };
+  return {};
 });
 </script>
 
 <template>
   <div
     ref="startMenuEl"
-    class="start-menu h-150 w-[600px] rounded-lg p-5"
+    class="start-menu z-[850] h-150 w-[600px] rounded-lg p-5"
     :style="{
       position: 'absolute',
       // left: trueLeft + 'px',
-      transform: `translateX(${trueLeft}px)`,
+      transform: trueLeft,
       bottom: '70px',
       ...bgStyles,
     }">
@@ -86,17 +78,6 @@ const bgStyles = computed<CSSProperties>(() => {
 
 <style scoped>
 .start-menu {
-  /*background-image: linear-gradient(
-        to bottom left,
-        rgb(50, 169, 255) 20%,
-        rgba(0, 149, 255, 0.435) 50%,
-        rgb(122, 200, 255)
-    );*/
-
-  background-color: #f1f1f1;
-  box-shadow:
-    inset 5px 0px 20px #929292ad,
-    inset -5px 0px 20px #929292ad;
 }
 
 .start-search {

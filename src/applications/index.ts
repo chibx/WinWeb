@@ -13,7 +13,7 @@ const installedApps: Set<string> = reactive(new Set());
 export async function loadAppsConfig(userId?: number) {
   // I know that this is not the best approach due to lack of context for the store
   if (!userId) {
-    throw Error("User is null");
+    throw new Error("User is null");
   }
   const appTable = await idb.get("apps", IDBKeyRange.only(userId));
   if (appTable) {
@@ -47,7 +47,7 @@ export async function getInstalledApps() {
 }
 
 export async function openApp(name: string, data: ApplicationProps = {}) {
-  const windows = openWindows.value;
+  const windows = openWindows;
   // This is to enable the developer to focus on a small set of windows
   if (import.meta.dev && windows.length >= 4) return false;
   const $app = registry.find((app) => app.name === name);
@@ -70,7 +70,6 @@ export async function openApp(name: string, data: ApplicationProps = {}) {
   }
 
   windows.push(createWindowObject(name, { ...data }));
-  openWindows.value = windows.slice();
   // TODO Maybe I should just test for any nextTick issue
   return true;
 }
@@ -94,10 +93,13 @@ export function useAppAction() {
   return {
     focus() {
       blurWindows();
-      appWindow.isActive.value = true;
+      appWindow.isActive = true;
     },
     close() {
-      openWindows.value = openWindows.value.filter((el) => el.id !== appWindow.id);
+      const index = openWindows.findIndex((el) => el.id !== appWindow.id);
+      if (index != -1) {
+        openWindows.splice(index, 1);
+      }
     },
   };
 }
@@ -112,7 +114,7 @@ export function useAppId() {
 export function useApp() {
   const appId = useAppId();
   if (!appId) return;
-  return openWindows.value.find((el) => el.id === appId);
+  return openWindows.find((el) => el.id === appId);
 }
 
 /** This return the record of all open windows  */
@@ -123,7 +125,7 @@ export function getAppWindows() {
 /** This gives a list of open apps by name avoid duplicate  */
 export function getOpenApps() {
   const set = new Set<string>();
-  const windows = getAppWindows().value;
+  const windows = getAppWindows();
 
   windows.forEach((el) => {
     set.add(el.name);
@@ -138,6 +140,6 @@ export function useAppInstances(name?: string) {
     name = useApp()?.name;
   }
 
-  const instances: OpenWindow[] = openWindows.value.filter((el) => el.name === name);
+  const instances: OpenWindow[] = openWindows.filter((el) => el.name === name);
   return instances;
 }

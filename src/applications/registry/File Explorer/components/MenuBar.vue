@@ -16,11 +16,11 @@ const requestClose = inject(CLOSE_REQUEST);
   <div class="flex w-full justify-between bg-[#eaeaea] dark:bg-transparent">
     <FileExplorerTabBar />
     <div class="menubar-controls flex h-fit items-center">
-      <span @click="appWindow.isMinimized.value = true">
+      <span @click="appWindow.isMinimized = true">
         <Icon :icon="ICONS['minimize']" width="20" height="20" />
       </span>
-      <span @click="appWindow.isMaximized.value = !appWindow.isMaximized.value">
-        <Icon :icon="appWindow.isMaximized.value ? ICONS['restore'] : ICONS['maximize']" size="20" />
+      <span @click="appWindow.isMaximized = !appWindow.isMaximized">
+        <Icon :icon="appWindow.isMaximized ? ICONS['restore'] : ICONS['maximize']" size="20" />
       </span>
       <span class="close" @click="requestClose">
         <Icon :icon="ICONS['close']" width="20" height="20" />
