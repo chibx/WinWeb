@@ -2,7 +2,7 @@
 import { Icon } from "@iconify/vue";
 import { CheckIcon, ChevronRight } from "@lucide/vue";
 import { OnClickOutside } from "@vueuse/components";
-import { ref } from "vue";
+import { h, inject, ref } from "vue";
 
 import {
   DropdownMenu,
@@ -19,7 +19,8 @@ import {
 import { ICONS } from "@/utils/icons";
 import { callWithDelay, noop } from "@/utils/utils";
 
-import CompactViewIcon from "../icons/CompactViewIcon.vue";
+import type { FileExplorerMenuViews, FileExplorerViewData } from "../../types";
+import { FILE_OPTION_STATE_KEY } from "../../utils";
 import DetailsPaneIcon from "../icons/DetailsPaneIcon.vue";
 import DetailsViewIcon from "../icons/DetailsViewIcon.vue";
 import ExtraLargeViewIcon from "../icons/ExtraLargeViewIcon.vue";
@@ -31,6 +32,9 @@ import MediumViewIcon from "../icons/MediumViewIcon.vue";
 import NavigationPaneIcon from "../icons/NavigationPaneIcon.vue";
 import PreviewPaneIcon from "../icons/PreviewPaneIcon.vue";
 import SmallViewIcon from "../icons/SmallViewIcon.vue";
+import ActiveLabel from "./ActiveLabel.vue";
+
+const explorerMenuState = inject(FILE_OPTION_STATE_KEY)!;
 
 const isMenuOpen = ref(false);
 let _open = noop;
@@ -52,6 +56,43 @@ function closeMenu() {
     isMenuOpen.value = false;
   }, 200);
 }
+
+function setCurrentView(view: FileExplorerMenuViews) {
+  explorerMenuState.view.currentView = view;
+}
+
+const explorerViews: FileExplorerViewData[] = [
+  {
+    key: "xl",
+    name: "Extra large icons",
+    icon: ExtraLargeViewIcon,
+  },
+  {
+    key: "lg",
+    name: "Large icons",
+    icon: LargeViewIcon,
+  },
+  {
+    key: "md",
+    name: "Medium-sized icons",
+    icon: MediumViewIcon,
+  },
+  {
+    key: "sm",
+    name: "Small icons",
+    icon: SmallViewIcon,
+  },
+  {
+    key: "list",
+    name: "List",
+    icon: ListViewIcon,
+  },
+  {
+    key: "details",
+    name: "Details",
+    icon: DetailsViewIcon,
+  },
+];
 </script>
 
 <template>
@@ -68,73 +109,19 @@ function closeMenu() {
     <OnClickOutside @trigger="closeMenu">
       <DropdownMenuContent class="mt-1.5 bg-gray-100 p-1.5 dark:bg-[#090916bb]">
         <DropdownMenuGroup tabindex="1" class="min-w-[200px] text-sm">
-          <DropdownMenuItem as-child>
+          <DropdownMenuItem v-for="view of explorerViews" :key="view.key" as-child @click="setCurrentView(view.key)">
             <button
               tabindex="1"
               class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
+              <ActiveLabel :condition="explorerMenuState.view.currentView == view.key" />
               <span>
-                <ExtraLargeViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
+                <component :is="view.icon" class="text-[#41415ebb] dark:text-[#eeeeee]" />
               </span>
-              <span>Extra large icons</span>
-            </button>
-          </DropdownMenuItem>
-          <DropdownMenuItem as-child>
-            <button
-              tabindex="1"
-              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
-              <span>
-                <LargeViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
-              </span>
-              <span>Large icons</span>
-            </button>
-          </DropdownMenuItem>
-          <DropdownMenuItem as-child>
-            <button
-              tabindex="1"
-              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
-              <span>
-                <MediumViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
-              </span>
-              <span>Medium-sized icons</span>
-            </button>
-          </DropdownMenuItem>
-          <DropdownMenuItem as-child>
-            <button
-              tabindex="1"
-              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
-              <span>
-                <SmallViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
-              </span>
-              <span>Small icons</span>
-            </button>
-          </DropdownMenuItem>
-          <DropdownMenuItem as-child>
-            <button
-              tabindex="1"
-              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
-              <span>
-                <ListViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
-              </span>
-              <span>List</span>
-            </button>
-          </DropdownMenuItem>
-          <DropdownMenuItem as-child>
-            <button
-              tabindex="1"
-              class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
-              <span>
-                <DetailsViewIcon class="text-[#41415ebb] dark:text-[#eeeeee]" />
-              </span>
-              <span>Details</span>
+              <span>{{ view.name }}</span>
             </button>
           </DropdownMenuItem>
         </DropdownMenuGroup>
+
         <DropdownMenuSeparator class="my-1.5" />
         <DropdownMenuGroup tabindex="1" class="min-w-[200px] text-sm">
           <DropdownMenuItem as-child>
@@ -184,8 +171,6 @@ function closeMenu() {
                         class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
                         <CheckIcon />
                         <span>
-                          <!-- <Icon :icon="ICONS['undo']"
-                                                        class="text-[#41415ebb] dark:text-[#eeeeee]" /> -->
                           <NavigationPaneIcon />
                         </span>
                         <span>Navigation Pane</span>
@@ -200,24 +185,6 @@ function closeMenu() {
                         class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
                         <CheckIcon />
                         <span>
-                          <!-- <Icon :icon="ICONS['undo']"
-                                                        class="text-[#41415ebb] dark:text-[#eeeeee]" /> -->
-                          <CompactViewIcon />
-                        </span>
-                        <span>Compact View</span>
-                      </button>
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator class="my-1.5" />
-                  <DropdownMenuGroup class="min-w-[200px] text-sm">
-                    <DropdownMenuItem as-child>
-                      <button
-                        tabindex="1"
-                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-                        <CheckIcon />
-                        <span>
-                          <!-- <Icon :icon="ICONS['undo']"
-                                                        class="text-[#41415ebb] dark:text-[#eeeeee]" /> -->
                           <ItemCheckBoxIcon />
                         </span>
                         <span>Item check boxes</span>

@@ -1,13 +1,13 @@
-import type { InjectionKey, Ref, ShallowReactive } from "vue";
+import type { InjectionKey, Reactive, Ref, ShallowReactive } from "vue";
 
 import type { ApplicationProps } from "@/applications/types";
-import { noop } from "@/utils/utils";
 
-import type { ActionPanelOption, FileExplorerTabProp, PinnedPath } from "./types";
+import type { FileExplorerMenuOptionState, FileExplorerTabProp, PinnedPath } from "./types";
 
 // KEYZ
 export const PATH: InjectionKey<Ref<string>> = Symbol();
 export const TABS: InjectionKey<ShallowReactive<FileExplorerTabProp[]>> = Symbol();
+export const FILE_OPTION_STATE_KEY: InjectionKey<Reactive<FileExplorerMenuOptionState>> = Symbol();
 export const TAB_KEY: InjectionKey<Ref<string>> = Symbol();
 //
 

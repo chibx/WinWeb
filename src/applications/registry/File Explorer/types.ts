@@ -1,3 +1,5 @@
+import type { Component } from "vue";
+
 export type FileExplorerTabProp = {
   key: string;
   path: string;
@@ -6,4 +8,34 @@ export type FileExplorerTabProp = {
 export type PinnedPath = {
   path: string;
   pinned: boolean;
+};
+
+export type FileExplorerMenuViews = "xl" | "lg" | "md" | "sm" | "list" | "details";
+export type FileExplorerMenuSort = "Name" | "Date" | "Type" | "Date Created" | "Date Modified";
+export type FileExplorerGroupByNames = "Name" | "Type" | "Size" | "Date Created" | "Date Modified" | "Dimensions";
+export type SortOrder = "asc" | "desc";
+
+export type FileExplorerGroupByData = {
+  name: FileExplorerGroupByNames;
+  disabled: boolean;
+};
+
+export type FileExplorerViewData = {
+  name: string;
+  key: FileExplorerMenuViews;
+  icon: Component;
+};
+
+export type FileExplorerMenuOptionState = {
+  sort: {
+    sortBy: FileExplorerMenuSort | null;
+    order: SortOrder;
+    groupBy: FileExplorerGroupByNames | null;
+  };
+  view: {
+    currentView: FileExplorerMenuViews | null;
+    isDetailPane: boolean;
+    isPreviewPane: boolean;
+    extra: [navigation: boolean, item_check: boolean, file_ext: boolean, hidden: boolean];
+  };
 };

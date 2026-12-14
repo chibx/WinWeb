@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 import { uid } from "uid";
-import { computed, provide, ref, shallowReactive } from "vue";
+import { computed, provide, reactive, ref, shallowReactive } from "vue";
 
 import type { ApplicationExpose, ApplicationProps } from "@/applications/types";
 
 // import FileExplorerTopMenu from "./components/TopMenu.vue";
 import FileExplorerTab from "./components/FileExplorerTab.vue";
 import FileExplorerMenuBar from "./components/MenuBar.vue";
-import type { FileExplorerTabProp } from "./types";
-import { getDataFromProps, PATH, TAB_KEY, TABS } from "./utils";
+import type { FileExplorerMenuOptionState, FileExplorerTabProp } from "./types";
+import { FILE_OPTION_STATE_KEY, getDataFromProps, PATH, TAB_KEY, TABS } from "./utils";
 
 const props = defineProps<ApplicationProps>();
 const rect: ApplicationExpose = {
@@ -44,9 +44,24 @@ const $path = computed({
 
 const pinned = ref([]);
 
+const menuOptionState = reactive<FileExplorerMenuOptionState>({
+  sort: {
+    sortBy: "Name",
+    order: "desc",
+    groupBy: null,
+  },
+  view: {
+    currentView: null,
+    isDetailPane: false,
+    isPreviewPane: false,
+    extra: [false, false, false, false],
+  },
+});
+
 provide(PATH, $path);
 provide(TABS, tabs);
 provide(TAB_KEY, tabKey);
+provide(FILE_OPTION_STATE_KEY, menuOptionState);
 </script>
 
 <template>

@@ -1,4 +1,4 @@
-import { asyncComputed, useBattery, useDark, useKeyModifier, useWindowSize } from "@vueuse/core";
+import { computedAsync, useBattery, useDark, useKeyModifier, useWindowSize } from "@vueuse/core";
 import { reactive, ref } from "vue";
 
 import type { PromiseOrNot } from "@/applications/types";
@@ -8,7 +8,7 @@ import type { User } from "@/types/idb";
 export const showLoginForm = ref(false);
 export const isHomeScreenLoading = ref(false);
 export const isLoginSuccess = ref(false);
-export const hideLogin = asyncComputed(async () => {
+export const hideLogin = computedAsync(async () => {
   const res = isLoginSuccess.value && !isHomeScreenLoading.value;
   if (res) {
     await delay(1000);
