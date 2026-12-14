@@ -19,7 +19,7 @@ import {
 import { ICONS } from "@/utils/icons";
 import { callWithDelay, noop } from "@/utils/utils";
 
-import type { FileExplorerMenuViews, FileExplorerViewData } from "../../types";
+import type { FileExplorerMenuViews, FileExplorerPaneType, FileExplorerViewData } from "../../types";
 import { FILE_OPTION_STATE_KEY } from "../../utils";
 import DetailsPaneIcon from "../icons/DetailsPaneIcon.vue";
 import DetailsViewIcon from "../icons/DetailsViewIcon.vue";
@@ -33,6 +33,8 @@ import NavigationPaneIcon from "../icons/NavigationPaneIcon.vue";
 import PreviewPaneIcon from "../icons/PreviewPaneIcon.vue";
 import SmallViewIcon from "../icons/SmallViewIcon.vue";
 import ActiveLabel from "./ActiveLabel.vue";
+
+type ViewMenuOptions = "navigation" | "item_check" | "file_ext" | "hidden";
 
 const explorerMenuState = inject(FILE_OPTION_STATE_KEY)!;
 
@@ -59,6 +61,49 @@ function closeMenu() {
 
 function setCurrentView(view: FileExplorerMenuViews) {
   explorerMenuState.view.currentView = view;
+}
+
+function setPaneType(type: FileExplorerPaneType) {
+  explorerMenuState.view.paneType = explorerMenuState.view.paneType !== type ? type : null;
+}
+
+function getViewMenuExtrasIdx(option: ViewMenuOptions) {
+  let index = -1;
+  switch (option) {
+    case "navigation":
+      index = 0;
+      break;
+
+    case "item_check":
+      index = 1;
+      break;
+
+    case "file_ext":
+      index = 2;
+      break;
+
+    case "hidden":
+      index = 3;
+      break;
+  }
+
+  if (index == -1) {
+    throw new Error("Invalid view menu key!");
+  }
+
+  return index;
+}
+
+function toggleViewMenuExtras(option: ViewMenuOptions) {
+  let index = getViewMenuExtrasIdx(option);
+
+  explorerMenuState.view.extra[index] = !explorerMenuState.view.extra[index];
+}
+
+function isViewMenuExtraActive(option: ViewMenuOptions) {
+  let index = getViewMenuExtrasIdx(option);
+
+  return explorerMenuState.view.extra[index];
 }
 
 const explorerViews: FileExplorerViewData[] = [
@@ -124,22 +169,22 @@ const explorerViews: FileExplorerViewData[] = [
 
         <DropdownMenuSeparator class="my-1.5" />
         <DropdownMenuGroup tabindex="1" class="min-w-[200px] text-sm">
-          <DropdownMenuItem as-child>
+          <DropdownMenuItem as-child @click="setPaneType('details')">
             <button
               tabindex="1"
               class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
+              <ActiveLabel :condition="explorerMenuState.view.paneType == 'details'" />
               <span>
                 <DetailsPaneIcon class="dark:text-[#eeeeee]" />
               </span>
               <span>Details Pane</span>
             </button>
           </DropdownMenuItem>
-          <DropdownMenuItem as-child>
+          <DropdownMenuItem as-child @click="setPaneType('preview')">
             <button
               tabindex="1"
               class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-              <span class="rounded-full bg-[#41415ebb] p-0.5 dark:bg-[#eeeeee]"></span>
+              <ActiveLabel :condition="explorerMenuState.view.paneType == 'preview'" />
               <span>
                 <PreviewPaneIcon class="w-full dark:text-[#eeeeee]" />
               </span>
@@ -162,63 +207,60 @@ const explorerViews: FileExplorerViewData[] = [
                   </div>
                 </button>
               </DropdownMenuSubTrigger>
-              <DropdownMenuPortal>
-                <DropdownMenuSubContent class="min-w-[200px] bg-gray-100 dark:bg-[#090916bb]">
-                  <DropdownMenuGroup class="min-w-[200px] text-sm">
-                    <DropdownMenuItem as-child>
-                      <button
-                        tabindex="1"
-                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-                        <CheckIcon />
-                        <span>
-                          <NavigationPaneIcon />
-                        </span>
-                        <span>Navigation Pane</span>
-                      </button>
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator class="my-1.5" />
-                  <DropdownMenuGroup class="min-w-[200px] text-sm">
-                    <DropdownMenuItem as-child>
-                      <button
-                        tabindex="1"
-                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-                        <CheckIcon />
-                        <span>
-                          <ItemCheckBoxIcon />
-                        </span>
-                        <span>Item check boxes</span>
-                      </button>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem as-child>
-                      <button
-                        tabindex="1"
-                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-                        <CheckIcon />
-                        <span>
-                          <!-- <Icon :icon="ICONS['undo']"
-                                                        class="text-[#41415ebb] dark:text-[#eeeeee]" /> -->
-                          <FileExtensionIcon />
-                        </span>
-                        <span>File name extensions</span>
-                      </button>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem as-child>
-                      <button
-                        tabindex="1"
-                        class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
-                        <CheckIcon />
-                        <span>
-                          <Icon :icon="ICONS['hidden-items']" class="text-[#41415ebb] dark:text-[#eeeeee]" />
-                          <!-- <HiddenItemOffIcon /> -->
-                        </span>
-                        <span>Hidden items</span>
-                      </button>
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                </DropdownMenuSubContent>
-              </DropdownMenuPortal>
             </DropdownMenuItem>
+            <DropdownMenuPortal>
+              <DropdownMenuSubContent class="min-w-[200px] bg-gray-100 dark:bg-[#090916bb]">
+                <DropdownMenuGroup class="min-w-[200px] text-sm">
+                  <DropdownMenuItem as-child @click="toggleViewMenuExtras('navigation')">
+                    <button
+                      tabindex="1"
+                      class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+                      <CheckIcon :class="[isViewMenuExtraActive('navigation') ? '' : 'invisible']" />
+                      <span>
+                        <NavigationPaneIcon />
+                      </span>
+                      <span>Navigation Pane</span>
+                    </button>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator class="my-1.5" />
+                <DropdownMenuGroup class="min-w-[200px] text-sm">
+                  <DropdownMenuItem as-child @click="toggleViewMenuExtras('item_check')">
+                    <button
+                      tabindex="1"
+                      class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+                      <CheckIcon :class="[isViewMenuExtraActive('item_check') ? '' : 'invisible']" />
+                      <span>
+                        <ItemCheckBoxIcon />
+                      </span>
+                      <span>Item check boxes</span>
+                    </button>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem as-child @click="toggleViewMenuExtras('file_ext')">
+                    <button
+                      tabindex="1"
+                      class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+                      <CheckIcon :class="[isViewMenuExtraActive('file_ext') ? '' : 'invisible']" />
+                      <span>
+                        <FileExtensionIcon />
+                      </span>
+                      <span>File name extensions</span>
+                    </button>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem as-child @click="toggleViewMenuExtras('hidden')">
+                    <button
+                      tabindex="1"
+                      class="flex w-full cursor-pointer gap-2.5 py-2.5 pl-2 hover:bg-[#e8e9e8] focus:bg-[#e8e9e8] dark:hover:bg-[#41415ebb]">
+                      <CheckIcon :class="[isViewMenuExtraActive('hidden') ? '' : 'invisible']" />
+                      <span>
+                        <Icon :icon="ICONS['hidden-items']" class="text-[#41415ebb] dark:text-[#eeeeee]" />
+                      </span>
+                      <span>Hidden items</span>
+                    </button>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuSubContent>
+            </DropdownMenuPortal>
           </DropdownMenuSub>
         </DropdownMenuGroup>
       </DropdownMenuContent>

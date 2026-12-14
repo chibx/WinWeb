@@ -12,7 +12,8 @@ import ActionView from "./action-panel/ActionView.vue";
 </script>
 
 <template>
-  <div class="w-full border-y border-[#c9c9c9] bg-white px-2 py-1.5 dark:border-white/50 dark:bg-transparent">
+  <div
+    class="w-full border-y border-[#c9c9c9] bg-white px-2 py-1.5 select-none dark:border-white/50 dark:bg-transparent">
     <div class="w-full overflow-x-auto">
       <div class="flex gap-2">
         <div class="flex gap-2.5 text-gray-950 dark:text-white">

@@ -7,8 +7,11 @@ export const DEFAULT_TASKBAR_CONFIG: TaskBarConfig = {
   iconPosition: "center",
   shouldHide: false,
   // TODO Make these two accept an array of value [r, g, b, a]
-  bgColor: "#1b0027",
-  iconHoverColor: "#ffffff41",
+  style: {
+    bgColor: "#1b0027",
+    iconHoverColor: "#ffffff41",
+    taskbarOpacity: 0.8,
+  },
 };
 
 export const DEFAULT_DESKTOP_CONFIG: DesktopConfig = {};

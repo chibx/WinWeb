@@ -8,7 +8,7 @@ import { useUser } from "./user";
 
 export const useSettings = defineStore("settings", () => {
   const user = useUser();
-  const settings = toReactive(
+  const settings = toReactive<Setting>(
     useLocalStorage<Setting>(() => `user-${user.currentUser?.id}`, {
       taskbar: DEFAULT_TASKBAR_CONFIG,
       desktop: DEFAULT_DESKTOP_CONFIG,

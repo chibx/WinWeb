@@ -9,7 +9,7 @@ const START_MENU_CONFIG_KEY = "startMenu";
 export const useStartMenu = defineStore("start-menu", () => {
   const isOpen = ref(false);
   const startMenuIcon = ref<HTMLElement | null>(null); // This is only to ensure that during HMR updates i dont store an old copy
-  const styles = toReactive(
+  const styles = toReactive<StartMenuStyles>(
     useLocalStorage<StartMenuStyles>(START_MENU_CONFIG_KEY, {
       bgColor: [0, 0, 0],
       opacity: 0.5,

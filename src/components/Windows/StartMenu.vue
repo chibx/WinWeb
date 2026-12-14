@@ -9,7 +9,7 @@ import { ref } from "vue";
 import { useStartMenu } from "@/stores/startmenu";
 import { useTaskbar } from "@/stores/taskbar";
 import { ICONS } from "@/utils/icons";
-import { delay } from "@/utils/utils";
+import { delay, rgbToHex } from "@/utils/utils";
 
 // defineProps<StartMenuProps>();
 
@@ -51,7 +51,7 @@ const bgStyles = computed<CSSProperties>(() => {
   if (startMenu.styles.gradient) {
     return {
       // TODO:  Make the gradient possibly and array of gradients
-      backgroundImage: startMenu.styles.gradient,
+      backgroundImage: rgbToHex(...startMenu.styles.bgColor),
     };
   }
   // const [r, g, b] = startMenuStyles.bgColor;

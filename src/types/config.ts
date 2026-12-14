@@ -3,9 +3,12 @@ export type DesktopConfig = object;
 export type TaskBarConfig = {
   position: "top" | "right" | "bottom" | "left";
   iconPosition: "center" | "left";
-  bgColor: string;
-  iconHoverColor: string;
   shouldHide: boolean;
+  style: {
+    bgColor: string;
+    iconHoverColor: string;
+    taskbarOpacity: number;
+  };
 };
 
 export type Setting = {

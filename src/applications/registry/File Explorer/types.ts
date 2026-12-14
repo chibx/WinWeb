@@ -14,6 +14,7 @@ export type FileExplorerMenuViews = "xl" | "lg" | "md" | "sm" | "list" | "detail
 export type FileExplorerMenuSort = "Name" | "Date" | "Type" | "Date Created" | "Date Modified";
 export type FileExplorerGroupByNames = "Name" | "Type" | "Size" | "Date Created" | "Date Modified" | "Dimensions";
 export type SortOrder = "asc" | "desc";
+export type FileExplorerPaneType = "details" | "preview";
 
 export type FileExplorerGroupByData = {
   name: FileExplorerGroupByNames;
@@ -34,8 +35,7 @@ export type FileExplorerMenuOptionState = {
   };
   view: {
     currentView: FileExplorerMenuViews | null;
-    isDetailPane: boolean;
-    isPreviewPane: boolean;
+    paneType: FileExplorerPaneType | null;
     extra: [navigation: boolean, item_check: boolean, file_ext: boolean, hidden: boolean];
   };
 };

@@ -51,9 +51,8 @@ const menuOptionState = reactive<FileExplorerMenuOptionState>({
     groupBy: null,
   },
   view: {
-    currentView: null,
-    isDetailPane: false,
-    isPreviewPane: false,
+    currentView: "lg",
+    paneType: null,
     extra: [false, false, false, false],
   },
 });

@@ -1,9 +1,8 @@
 <script lang="ts" setup>
 import { Icon } from "@iconify/vue";
-import { useNow, useDateFormat, useEventListener } from "@vueuse/core";
+import { useNow, useDateFormat } from "@vueuse/core";
 import { animate } from "motion";
-import { storeToRefs } from "pinia";
-import { useTemplateRef, computed, unref, nextTick, watch, onMounted } from "vue";
+import { useTemplateRef, computed, watch, onMounted } from "vue";
 
 import WindowsTaskBarIcon from "@/components/Windows/TaskBarIcon.vue";
 import { useTaskbarIconDrag } from "@/composables/taskbar";
@@ -16,7 +15,6 @@ import { battery, delay } from "@/utils/utils";
 
 const taskbar = useTaskbar();
 const startMenu = useStartMenu();
-const { startMenuIcon: startMenuIconRef } = storeToRefs(startMenu);
 
 // const taskbarEl = useTemplateRef("taskbar");
 // const rightBar = useTemplateRef("taskbar-right");
@@ -70,7 +68,7 @@ onMounted(() => {
 <template>
   <div
     id="taskbar"
-    class="fixed bottom-0 left-0 z-[999] flex w-full place-content-center gap-2.5 py-[4px] select-none"
+    class="fixed bottom-0 left-0 z-[900] flex w-full place-content-center gap-2.5 py-[4px] select-none"
     :style="taskbar.taskbarVars"
     @contextmenu.prevent="">
     <div class="w-full">
