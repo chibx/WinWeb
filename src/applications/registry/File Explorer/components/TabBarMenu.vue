@@ -9,7 +9,7 @@ import { useAppAction } from "@/applications";
 import { ICONS } from "@/utils/icons";
 import { APP_EL } from "@/utils/keys";
 
-import { TABS, TAB_KEY, getEndName, inferFolderIcon } from "../utils";
+import { HOME, TABS, TAB_KEY, getEndName, getPinnedIcon } from "../utils";
 
 const tabs = inject(TABS)!;
 const tabKey = inject(TAB_KEY)!;
@@ -62,7 +62,7 @@ async function closeTab(key: string) {
 function addTabs() {
   const entry = {
     key: uid(),
-    path: "Home",
+    path: HOME,
   };
 
   tabs.push(entry);
@@ -93,12 +93,7 @@ onMounted(() => {
         :class="{ 'active rounded-t-sm': key === tabKey }"
         @click="changeTabFocus($event, key)">
         <div class="flex items-center gap-2.5">
-          <img
-            :src="inferFolderIcon({ path, pinned: false })"
-            width="25"
-            height="25"
-            draggable="false"
-            :alt="getEndName(path)" />
+          <img :src="getPinnedIcon(path)" width="25" height="25" draggable="false" :alt="getEndName(path)" />
           <span class="w-[150px] overflow-x-hidden text-ellipsis whitespace-nowrap select-none"
             >{{ getEndName(path) }}
           </span>

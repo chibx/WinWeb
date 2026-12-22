@@ -1,14 +1,24 @@
 <script lang="ts" setup>
 import { uid } from "uid";
-import { computed, provide, reactive, ref, shallowReactive } from "vue";
+import { capitalize, computed, provide, reactive, ref, shallowReactive } from "vue";
 
 import type { ApplicationExpose, ApplicationProps } from "@/applications/types";
+import { useUser } from "@/stores/user";
 
 // import FileExplorerTopMenu from "./components/TopMenu.vue";
 import FileExplorerTab from "./components/FileExplorerTab.vue";
 import FileExplorerMenuBar from "./components/MenuBar.vue";
-import type { FileExplorerMenuOptionState, FileExplorerTabProp } from "./types";
-import { FILE_OPTION_STATE_KEY, getDataFromProps, PATH, TAB_KEY, TABS } from "./utils";
+import type { FileExplorerMenuOptionState, FileExplorerTabProp, PinnedLocationMeta } from "./types";
+import {
+  FILE_OPTION_STATE_KEY,
+  getPathFromProps,
+  getPinnedLocations,
+  HOME,
+  PATH,
+  PINNED_LOCATIONS_KEY,
+  TAB_KEY,
+  TABS,
+} from "./utils";
 
 const props = defineProps<ApplicationProps>();
 const rect: ApplicationExpose = {
@@ -17,9 +27,11 @@ const rect: ApplicationExpose = {
 };
 defineExpose(rect);
 
+const user = useUser();
+
 const initialEntry: FileExplorerTabProp = {
   key: uid(),
-  path: getDataFromProps(props),
+  path: getPathFromProps(props),
 };
 const tabs = shallowReactive<FileExplorerTabProp[]>([initialEntry]);
 const tabKey = ref(initialEntry.key);
@@ -29,7 +41,7 @@ const $path = computed({
       return tab.key === tabKey.value;
     })?.path;
 
-    return currentTab || "Home";
+    return currentTab || HOME;
   },
   set: (val) => {
     const currentTab = tabs.find((tab) => {
@@ -42,7 +54,7 @@ const $path = computed({
   },
 });
 
-const pinned = ref([]);
+const pinnedLocations = ref<PinnedLocationMeta[]>(await getPinnedLocations(user.currentUser?.userName));
 
 const menuOptionState = reactive<FileExplorerMenuOptionState>({
   sort: {
@@ -61,6 +73,7 @@ provide(PATH, $path);
 provide(TABS, tabs);
 provide(TAB_KEY, tabKey);
 provide(FILE_OPTION_STATE_KEY, menuOptionState);
+provide(PINNED_LOCATIONS_KEY, pinnedLocations);
 </script>
 
 <template>
@@ -71,10 +84,6 @@ provide(FILE_OPTION_STATE_KEY, menuOptionState);
         <FileExplorerTab v-if="tabKey === tab.key" :key="tab.key" />
       </template>
     </KeepAlive>
-
-    <!-- <div class="h-full w-full">
-            <FileExplorerTopMenu />
-        </div> -->
   </div>
 </template>
 

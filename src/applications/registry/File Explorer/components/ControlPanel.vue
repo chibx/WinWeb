@@ -4,7 +4,9 @@ import { ref } from "vue";
 
 import { ICONS } from "@/utils/icons";
 
-const curLocation = ref("Home");
+import { HOME } from "../utils";
+
+const curLocation = ref(HOME);
 </script>
 
 <template>
