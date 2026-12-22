@@ -169,9 +169,7 @@ onMounted(() => {
     </TransitionGroup>
 
     <Transition name="stm" :css="false" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave">
-      <Suspense>
-        <WindowsStartMenu v-if="startMenu.isOpen" />
-      </Suspense>
+      <WindowsStartMenu v-if="startMenu.isOpen" />
     </Transition>
     <WindowsTaskBar />
   </div>

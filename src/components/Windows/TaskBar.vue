@@ -6,7 +6,6 @@ import { useTemplateRef, computed, watch, onMounted } from "vue";
 
 import WindowsTaskBarIcon from "@/components/Windows/TaskBarIcon.vue";
 import { useTaskbarIconDrag } from "@/composables/taskbar";
-import { useSettings } from "@/stores/settings";
 import { useStartMenu } from "@/stores/startmenu";
 import { useTaskbar } from "@/stores/taskbar";
 import { rClick, stubTaskbarIcons } from "@/utils/desktop";
