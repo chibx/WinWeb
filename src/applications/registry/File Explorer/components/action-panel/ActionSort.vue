@@ -29,7 +29,6 @@ let _open = noop;
 let _close = noop;
 
 const name_noop = (name: FileExplorerGroupByNames) => {
-  console.log(name);
   explorerMenuState.sort.groupBy = explorerMenuState.sort.groupBy === name ? null : name;
 };
 
