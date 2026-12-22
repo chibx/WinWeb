@@ -5,11 +5,6 @@ export type FileExplorerTabProp = {
   path: string;
 };
 
-export type PinnedPath = {
-  path: string;
-  pinned: boolean;
-};
-
 export type FileExplorerMenuViews = "xl" | "lg" | "md" | "sm" | "list" | "details";
 export type FileExplorerMenuSort = "Name" | "Date" | "Type" | "Date Created" | "Date Modified";
 export type FileExplorerGroupByNames = "Name" | "Type" | "Size" | "Date Created" | "Date Modified" | "Dimensions";
@@ -38,4 +33,9 @@ export type FileExplorerMenuOptionState = {
     paneType: FileExplorerPaneType | null;
     extra: [navigation: boolean, item_check: boolean, file_ext: boolean, hidden: boolean];
   };
+};
+
+export type PinnedLocationMeta = {
+  name: string;
+  fullPath: string;
 };
