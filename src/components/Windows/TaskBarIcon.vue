@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { computed } from "vue";
+import { watch } from "vue";
 
 import { getAppWindows, openApp } from "@/applications";
 import type { TaskBarIcon } from "@/types/taskbar";
@@ -13,9 +14,7 @@ function iconClick() {
   const numOfInstances = openInstances.value.length;
   if (numOfInstances > 0) {
     if (numOfInstances === 1) {
-      if (openInstances.value[0]) {
-        openInstances.value[0].isMinimized = false;
-      }
+      openInstances.value[0].isMinimized = !openInstances.value[0].isMinimized;
     } else {
       // TODO: Do something
     }
