@@ -2,8 +2,11 @@ import { computedAsync, useBattery, useDark, useKeyModifier, useWindowSize } fro
 import { reactive, ref } from "vue";
 
 import type { PromiseOrNot } from "@/applications/types";
+import Default from "@/components/icons/file-extensions/Default.vue";
 import type { DesktopIconWithFocus } from "@/types/desktop";
 import type { User } from "@/types/idb";
+
+import { EXTENSIONS, FILE_ICONS } from "./constants";
 
 export const showLoginForm = ref(false);
 export const isHomeScreenLoading = ref(false);
@@ -88,3 +91,23 @@ export function hexToRgb(hex: string): [r: number, g: number, b: number] | null 
 export const noop = () => {};
 export const noop_true = () => true;
 export const noop_false = () => false;
+
+export function getIconComponentByFileExtension(fileName: string) {
+  const len = EXTENSIONS.length;
+  for (let i = 0; i < len; i++) {
+    const ext = EXTENSIONS[i];
+    if (Array.isArray(ext)) {
+      for (const v of ext) {
+        if (fileName.endsWith(v)) {
+          return FILE_ICONS[i];
+        }
+      }
+    } else {
+      if (fileName.endsWith(ext)) {
+        return FILE_ICONS[i];
+      }
+    }
+  }
+
+  return Default;
+}
