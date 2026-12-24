@@ -2,6 +2,7 @@
   "extends": "@vue/tsconfig/tsconfig.json",
   "include": [
     "env.d.ts",
+    "shims-vue.d.ts",
     "src/**/*",
     "src/**/*.vue",
     "vite.config.*",
@@ -11,14 +12,24 @@
     "playwright.config.*",
     "eslint.config.*",
   ],
-  "exclude": ["src/**/tests/*"],
+  "exclude": [
+    "src/**/tests/*"
+  ],
   "compilerOptions": {
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "paths": {
-      "@/*": ["./src/*"],
-      "@@/*": ["./*"],
+      "@/*": [
+        "./src/*"
+      ],
+      "@@/*": [
+        "./*"
+      ],
     },
   },
 }
