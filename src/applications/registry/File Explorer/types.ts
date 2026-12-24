@@ -5,7 +5,7 @@ export type FileExplorerTabProp = {
   path: string;
 };
 
-export type FileExplorerMenuViews = "xl" | "lg" | "md" | "sm" | "list" | "details";
+export type FileExplorerMenuViews = "xl" | "lg" | "md" | "sm" | "details";
 export type FileExplorerMenuSort = "Name" | "Date" | "Type" | "Date Created" | "Date Modified";
 export type FileExplorerGroupByNames = "Name" | "Type" | "Size" | "Date Created" | "Date Modified" | "Dimensions";
 export type SortOrder = "asc" | "desc";

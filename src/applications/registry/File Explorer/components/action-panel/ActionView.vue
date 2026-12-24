@@ -128,11 +128,6 @@ const explorerViews: FileExplorerViewData[] = [
     icon: SmallViewIcon,
   },
   {
-    key: "list",
-    name: "List",
-    icon: ListViewIcon,
-  },
-  {
     key: "details",
     name: "Details",
     icon: DetailsViewIcon,
