@@ -22,6 +22,8 @@ export type FileExplorerViewData = {
   icon: Component;
 };
 
+export type FileExplorerDetailOptions = "Name" | "Type" | "Modified" | "Created" | "Size";
+
 export type FileExplorerMenuOptionState = {
   sort: {
     sortBy: FileExplorerMenuSort | null;

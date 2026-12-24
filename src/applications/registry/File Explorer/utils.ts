@@ -37,6 +37,14 @@ const PINNED_LOCATION_TO_ICONS = new Map<string, string>([
   ["Downloads", "/icons/downloads_folder.svg"],
 ]);
 
+export const DETAIL_OPTION_TO_LABEL = {
+  Name: "Name",
+  Size: "Size",
+  Type: "Type",
+  Created: "Date Created",
+  Modified: "Date Modified",
+} as const;
+
 export function isValidName(name: string) {
   return !/[#*\\/="|,`~%@$^&]/.test(name);
 }
