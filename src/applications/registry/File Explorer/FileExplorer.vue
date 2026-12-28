@@ -66,7 +66,6 @@ watch(
         { duration: 0.2 },
       );
       appAction?.close();
-      console.log("Yo you zero");
     }
   },
 );
