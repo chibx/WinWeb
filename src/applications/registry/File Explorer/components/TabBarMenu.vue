@@ -1,43 +1,18 @@
 <script lang="ts" setup>
 import autoAnimate from "@formkit/auto-animate";
 import { Icon } from "@iconify/vue";
-import { animate } from "motion";
 import { uid } from "uid";
-import { inject, useTemplateRef, unref, watch, onMounted } from "vue";
+import { inject, useTemplateRef, onMounted } from "vue";
 
-import { useAppAction } from "@/applications";
+import { useUser } from "@/stores/user";
 import { ICONS } from "@/utils/icons";
-import { APP_EL } from "@/utils/keys";
 
-import { HOME, TABS, TAB_KEY, getEndName, getPinnedIcon } from "../utils";
+import { HOME, TABS_KEY, CURRENT_TAB_KEY, getEndName, getTabBarIcon, pathToBits } from "../utils";
 
-const tabs = inject(TABS)!;
-const tabKey = inject(TAB_KEY)!;
-const appWindowEl = inject(APP_EL)!;
+const tabs = inject(TABS_KEY)!;
+const currentTabKey = inject(CURRENT_TAB_KEY)!;
 const tabsWrapper = useTemplateRef("tabs-wrapper");
-const appAction = useAppAction();
-
-function tabWheel(e: WheelEvent) {
-  const tabsWrapEl = unref(tabsWrapper)!;
-  tabsWrapEl.scrollBy({ left: e.deltaY, behavior: "smooth" });
-}
-
-watch(
-  () => tabs.length,
-  async (newVal) => {
-    if (newVal === 0) {
-      await animate(
-        appWindowEl.value!,
-        {
-          transform: ["scale(1)", "scale(0.75)"],
-          opacity: 0,
-        },
-        { duration: 0.2 },
-      );
-      appAction?.close();
-    }
-  },
-);
+const user = useUser();
 
 async function closeTab(key: string) {
   const index = tabs.findIndex((e) => e.key === key);
@@ -49,12 +24,12 @@ async function closeTab(key: string) {
 
   // Transfer active tab to another tab
   const len = tabs.length;
-  if (key === tabKey.value && len > 0) {
+  if (key === currentTabKey.value && len > 0) {
     // Activate the tab at the same index if there are still tabs to the left
     // i.e index 5 becomes 4 when 4 leaves
     const item = tabs.at(index <= len - 1 ? index : index - 1);
     if (item) {
-      tabKey.value = item.key;
+      currentTabKey.value = item.key;
     }
   }
 }
@@ -66,7 +41,7 @@ function addTabs() {
   };
 
   tabs.push(entry);
-  tabKey.value = entry.key;
+  currentTabKey.value = entry.key;
 }
 
 function changeTabFocus(e: MouseEvent, key: string) {
@@ -74,7 +49,7 @@ function changeTabFocus(e: MouseEvent, key: string) {
   if (el) {
     return;
   }
-  tabKey.value = key;
+  currentTabKey.value = key;
 }
 
 onMounted(() => {
@@ -90,10 +65,15 @@ onMounted(() => {
         v-for="{ path, key } in tabs"
         :key="key"
         class="file-exp-tab flex w-[250px] cursor-pointer items-center justify-between px-2 py-2.5"
-        :class="{ 'active rounded-t-sm': key === tabKey }"
+        :class="{ 'active rounded-t-sm': key === currentTabKey }"
         @click="changeTabFocus($event, key)">
         <div class="flex items-center gap-2.5">
-          <img :src="getPinnedIcon(path)" width="25" height="25" draggable="false" :alt="getEndName(path)" />
+          <img
+            :src="getTabBarIcon(pathToBits(path), user.currentUser!.userName)"
+            width="25"
+            height="25"
+            draggable="false"
+            :alt="getEndName(path)" />
           <span class="w-[150px] overflow-x-hidden text-ellipsis whitespace-nowrap select-none"
             >{{ getEndName(path) }}
           </span>

@@ -7,6 +7,7 @@ import { ICONS } from "@/utils/icons";
 import { CLOSE_REQUEST } from "@/utils/keys";
 
 import FileExplorerTabBar from "./TabBarMenu.vue";
+
 const appWindow = useApp()!;
 const appAction = useAppAction();
 const requestClose = inject(CLOSE_REQUEST);
