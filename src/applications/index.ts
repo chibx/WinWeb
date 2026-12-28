@@ -96,7 +96,7 @@ export function useAppAction() {
       appWindow.isActive = true;
     },
     close() {
-      const index = openWindows.findIndex((el) => el.id !== appWindow.id);
+      const index = openWindows.findIndex((el) => el.id === appWindow.id);
       if (index != -1) {
         openWindows.splice(index, 1);
       }
