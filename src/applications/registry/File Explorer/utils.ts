@@ -1,17 +1,22 @@
-import { capitalize, type InjectionKey, type Reactive, type Ref, type ShallowReactive } from "vue";
+import { capitalize, type InjectionKey, type Reactive, type Ref } from "vue";
 
 import type { ApplicationProps } from "@/applications/types";
 
-import type { FileExplorerMenuOptionState, FileExplorerTabProp, PinnedLocationMeta } from "./types";
+import type {
+  FileExplorerMenuOptionState,
+  FileExplorerTabProp,
+  FilePathCheckResult,
+  PinnedLocationMeta,
+} from "./types";
 
 // KEYZ
-export const PATH: InjectionKey<Ref<string>> = Symbol();
-export const TABS: InjectionKey<ShallowReactive<FileExplorerTabProp[]>> = Symbol();
+export const TABS_KEY: InjectionKey<Reactive<FileExplorerTabProp[]>> = Symbol();
 export const FILE_OPTION_STATE_KEY: InjectionKey<Reactive<FileExplorerMenuOptionState>> = Symbol();
-export const TAB_KEY: InjectionKey<Ref<string>> = Symbol();
+export const CURRENT_TAB_KEY: InjectionKey<Ref<string>> = Symbol();
 export const PINNED_LOCATIONS_KEY: InjectionKey<Ref<PinnedLocationMeta[]>> = Symbol();
 //
 
+const MY_PC = "My PC";
 export const SEP = "\\";
 export const ROOT_PATH = "C:";
 export const HOME = "Home";
@@ -21,6 +26,8 @@ export const HOME = "Home";
  *   }
  */
 
+// The icons that show in the Home page display only
+// Different from the ones that show on the sidebar and tabs
 const SPECIAL_FOLDERS_TO_ICONS = new Map<string, string>([
   ["Videos", "/icons/videos_folder.svg"],
   ["Pictures", "/icons/pictures_folder.svg"],
@@ -45,6 +52,10 @@ export const DETAIL_OPTION_TO_LABEL = {
   Modified: "Date Modified",
 } as const;
 
+export async function assertFilePath(path: string): Promise<FilePathCheckResult> {
+  return 1;
+}
+
 export function isValidName(name: string) {
   return !/[#*\\/="|,`~%@$^&]/.test(name);
 }
@@ -63,9 +74,9 @@ export function pathToBits(path: string): string[] {
   return bits;
 }
 
-export function getEndName(str: string) {
-  str = exTrail(str);
-  return str === HOME || str === ROOT_PATH ? "My PC" : str.split(SEP).at(-1)!;
+export function getEndName(path: string) {
+  path = exTrail(path);
+  return path.split(SEP).at(-1)!;
 }
 
 export function isUserDirectory(bits: string[], userName: string) {
@@ -91,10 +102,24 @@ export function isSpecialDirectory(bits: string[], userName: string) {
   );
 }
 
-export function getPinnedIcon(bits: string[], userName: string) {
+export function getTabBarIcon(bits: string[], userName: string) {
   const isSpecial = bits.length == 4 && isSpecialDirectory(bits, userName);
 
-  return isSpecial ? PINNED_LOCATION_TO_ICONS.get(capitalize(bits[3].toLowerCase()))! : "/icons/folder.svg";
+  // HOME | MY PC | Disk (C:)
+  if (bits.length == 1) {
+    switch (true) {
+      case bits[0] == HOME:
+        return "/icons/home.svg";
+      case bits[0] == MY_PC:
+        return "/icons/computer.svg";
+      case bits[0].toUpperCase() == ROOT_PATH:
+        return "/icons/hard_drive.webp";
+    }
+  } else if (isSpecial) {
+    return PINNED_LOCATION_TO_ICONS.get(capitalize(bits[3].toLowerCase()))!;
+  }
+
+  return "/icons/folder.svg";
 }
 
 export function getSpecialFolderIcons(bits: string[], userName: string): string {
