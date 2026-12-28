@@ -1,10 +1,19 @@
-
 <template>
-  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><!-- Icon from VSCode Icons by Roberto Huertas - https://github.com/vscode-icons/vscode-icons/blob/master/LICENSE --><path fill="#66c3fa" d="M16.79 2.16a1.3 1.3 0 0 0-.9.37l-.02.01l-8.47 4.9l8.45 8.45v.01l10.16 10.16l1.94-3.49L20.96 5.8l-3.25-3.25a1.3 1.3 0 0 0-.92-.38Z" /><path fill="#215896" d="m7.43 7.4l-4.9 8.47v.01a1.3 1.3 0 0 0-.38.91a1.3 1.3 0 0 0 .38.91l4.06 4.06L22.46 28l3.59-2l-.1-.09h-.03l-9.95-9.96z" /><path fill="#235997" d="m7.37 7.42l8.65 8.65h.01l9.95 9.97l3.8-.72V14.1l-4-3.92a6.4 6.4 0 0 0-3.58-1.6v-.03z" /><path fill="#58b6f0" d="m7.43 7.46l8.66 8.66l9.95 9.97l-.72 3.78H14.1l-3.92-4a6.4 6.4 0 0 1-1.6-3.57h-.03z" /></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32">
+    <!-- Icon from VSCode Icons by Roberto Huertas - https://github.com/vscode-icons/vscode-icons/blob/master/LICENSE -->
+    <path
+      fill="#66c3fa"
+      d="M16.79 2.16a1.3 1.3 0 0 0-.9.37l-.02.01l-8.47 4.9l8.45 8.45v.01l10.16 10.16l1.94-3.49L20.96 5.8l-3.25-3.25a1.3 1.3 0 0 0-.92-.38Z" />
+    <path
+      fill="#215896"
+      d="m7.43 7.4l-4.9 8.47v.01a1.3 1.3 0 0 0-.38.91a1.3 1.3 0 0 0 .38.91l4.06 4.06L22.46 28l3.59-2l-.1-.09h-.03l-9.95-9.96z" />
+    <path fill="#235997" d="m7.37 7.42l8.65 8.65h.01l9.95 9.97l3.8-.72V14.1l-4-3.92a6.4 6.4 0 0 0-3.58-1.6v-.03z" />
+    <path fill="#58b6f0" d="m7.43 7.46l8.66 8.66l9.95 9.97l-.72 3.78H14.1l-3.92-4a6.4 6.4 0 0 1-1.6-3.57h-.03z" />
+  </svg>
 </template>
 
 <script>
 export default {
-  name: 'VscodeIconsFileTypeDartlang'
-}
+  name: "VscodeIconsFileTypeDartlang",
+};
 </script>

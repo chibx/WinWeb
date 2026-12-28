@@ -1,10 +1,14 @@
-
 <template>
-  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><!-- Icon from VSCode Icons by Roberto Huertas - https://github.com/vscode-icons/vscode-icons/blob/master/LICENSE --><path fill="#984c93" d="M14.79 23.78a10 10 0 0 1-4.62.9a7.6 7.6 0 0 1-5.85-2.31a8.8 8.8 0 0 1-2.13-6.18a9.4 9.4 0 0 1 2.4-6.68a8.1 8.1 0 0 1 6.2-2.56a11 11 0 0 1 4 .64v3.72a7 7 0 0 0-3.7-1.03a4.8 4.8 0 0 0-3.67 1.52a5.8 5.8 0 0 0-1.4 4.11a5.7 5.7 0 0 0 1.32 3.97a4.5 4.5 0 0 0 3.55 1.47a7 7 0 0 0 3.9-1.1Zm2.34-9.12v-2.31h2.32v2.31h2.32v2.32h-2.32v2.32h-2.32v-2.32h-2.32v-2.32zm8.11 0v-2.31h2.32v2.31h2.32v2.32h-2.32v2.32h-2.32v-2.32h-2.32v-2.32z" /></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32">
+    <!-- Icon from VSCode Icons by Roberto Huertas - https://github.com/vscode-icons/vscode-icons/blob/master/LICENSE -->
+    <path
+      fill="#984c93"
+      d="M14.79 23.78a10 10 0 0 1-4.62.9a7.6 7.6 0 0 1-5.85-2.31a8.8 8.8 0 0 1-2.13-6.18a9.4 9.4 0 0 1 2.4-6.68a8.1 8.1 0 0 1 6.2-2.56a11 11 0 0 1 4 .64v3.72a7 7 0 0 0-3.7-1.03a4.8 4.8 0 0 0-3.67 1.52a5.8 5.8 0 0 0-1.4 4.11a5.7 5.7 0 0 0 1.32 3.97a4.5 4.5 0 0 0 3.55 1.47a7 7 0 0 0 3.9-1.1Zm2.34-9.12v-2.31h2.32v2.31h2.32v2.32h-2.32v2.32h-2.32v-2.32h-2.32v-2.32zm8.11 0v-2.31h2.32v2.31h2.32v2.32h-2.32v2.32h-2.32v-2.32h-2.32v-2.32z" />
+  </svg>
 </template>
 
 <script>
 export default {
-  name: 'VscodeIconsFileTypeCpp'
-}
+  name: "VscodeIconsFileTypeCpp",
+};
 </script>
