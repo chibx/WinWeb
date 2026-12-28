@@ -1,11 +1,13 @@
 <script lang="ts" setup>
+import { animate } from "motion";
 import { uid } from "uid";
-import { capitalize, computed, provide, reactive, ref, shallowReactive } from "vue";
+import { capitalize, computed, inject, provide, reactive, ref, shallowReactive, watch } from "vue";
 
+import { useAppAction } from "@/applications";
 import type { ApplicationExpose, ApplicationProps } from "@/applications/types";
 import { useUser } from "@/stores/user";
+import { APP_EL } from "@/utils/keys";
 
-// import FileExplorerTopMenu from "./components/TopMenu.vue";
 import FileExplorerTab from "./components/FileExplorerTab.vue";
 import FileExplorerMenuBar from "./components/MenuBar.vue";
 import type { FileExplorerMenuOptionState, FileExplorerTabProp, PinnedLocationMeta } from "./types";
@@ -13,11 +15,9 @@ import {
   FILE_OPTION_STATE_KEY,
   getPathFromProps,
   getPinnedLocations,
-  HOME,
-  PATH,
   PINNED_LOCATIONS_KEY,
-  TAB_KEY,
-  TABS,
+  CURRENT_TAB_KEY,
+  TABS_KEY,
 } from "./utils";
 
 const props = defineProps<ApplicationProps>();
@@ -27,32 +27,16 @@ const rect: ApplicationExpose = {
 };
 defineExpose(rect);
 
+const appWindowEl = inject(APP_EL)!;
+const appAction = useAppAction();
 const user = useUser();
 
 const initialEntry: FileExplorerTabProp = {
   key: uid(),
   path: getPathFromProps(props),
 };
-const tabs = shallowReactive<FileExplorerTabProp[]>([initialEntry]);
-const tabKey = ref(initialEntry.key);
-const $path = computed({
-  get: () => {
-    const currentTab = tabs.find((tab) => {
-      return tab.key === tabKey.value;
-    })?.path;
-
-    return currentTab || HOME;
-  },
-  set: (val) => {
-    const currentTab = tabs.find((tab) => {
-      return tab.key === tabKey.value;
-    });
-
-    if (currentTab) {
-      currentTab.path = val;
-    }
-  },
-});
+const tabs = reactive<FileExplorerTabProp[]>([initialEntry]);
+const currentTabKey = ref(initialEntry.key);
 
 const pinnedLocations = ref<PinnedLocationMeta[]>(await getPinnedLocations(user.currentUser?.userName));
 
@@ -69,9 +53,26 @@ const menuOptionState = reactive<FileExplorerMenuOptionState>({
   },
 });
 
-provide(PATH, $path);
-provide(TABS, tabs);
-provide(TAB_KEY, tabKey);
+watch(
+  () => tabs.length,
+  async (newVal) => {
+    if (newVal === 0) {
+      await animate(
+        appWindowEl.value!,
+        {
+          transform: ["scale(1)", "scale(0.75)"],
+          opacity: 0,
+        },
+        { duration: 0.2 },
+      );
+      appAction?.close();
+      console.log("Yo you zero");
+    }
+  },
+);
+
+provide(TABS_KEY, tabs);
+provide(CURRENT_TAB_KEY, currentTabKey);
 provide(FILE_OPTION_STATE_KEY, menuOptionState);
 provide(PINNED_LOCATIONS_KEY, pinnedLocations);
 </script>
@@ -81,7 +82,7 @@ provide(PINNED_LOCATIONS_KEY, pinnedLocations);
     <FileExplorerMenuBar />
     <KeepAlive>
       <template v-for="tab in tabs">
-        <FileExplorerTab v-if="tabKey === tab.key" :key="tab.key" />
+        <FileExplorerTab v-if="currentTabKey === tab.key" :key="tab.key" />
       </template>
     </KeepAlive>
   </div>
