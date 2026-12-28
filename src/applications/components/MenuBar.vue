@@ -4,7 +4,7 @@ import { inject } from "vue";
 
 import { ICONS } from "@/utils/icons";
 import { WINDOW_PROPS } from "@/utils/keys";
-const props = inject(WINDOW_PROPS)!;
+const currentWindow = inject(WINDOW_PROPS)!;
 </script>
 
 <template>
@@ -14,7 +14,7 @@ const props = inject(WINDOW_PROPS)!;
         <Icon :icon="ICONS['minimize']" width="20" height="20" />
       </span>
       <span>
-        <Icon :icon="props.isMaximized ? ICONS['restore'] : ICONS['maximize']" width="20" height="20" />
+        <Icon :icon="currentWindow.isMaximized ? ICONS['restore'] : ICONS['maximize']" width="20" height="20" />
       </span>
       <span class="close">
         <Icon :icon="ICONS['close']" width="20" height="20" />
