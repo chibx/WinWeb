@@ -48,7 +48,7 @@ function closeMenu() {
       </button>
     </DropdownMenuTrigger>
     <OnClickOutside @trigger="closeMenu">
-      <DropdownMenuContent class="mt-1.5 ml-28 bg-gray-100 p-1.5 dark:bg-[#090916bb]">
+      <DropdownMenuContent class="mt-1.5 ml-28 bg-gray-100 p-1.5 dark:bg-[#090916]">
         <DropdownMenuGroup tabindex="1" class="min-w-[200px] text-sm">
           <DropdownMenuItem as-child>
             <button
